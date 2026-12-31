@@ -6,6 +6,7 @@ using Roguelike.Boot;
 using Roguelike.Utility;
 using Roguelike.Module.Menu;
 using Roguelike.Module.GameSetting;
+using Roguelike.Module.MapSelect;
 
 
 namespace Roguelike.Scene.MainMenu {
@@ -14,13 +15,15 @@ namespace Roguelike.Scene.MainMenu {
     {
         private MenuController _menu;
         private GameSettingController _gameSetting;
+        private MapSelectController _mapSelect;
 
         public override string SceneName { get { return GameScene.MainMenu; } }
 
         protected override IConnector[] GetSceneConnectors()
         {
             return new IConnector[] {
-                new GameSettingConnector()
+                new GameSettingConnector(),
+                new MapSelectConnector()
             };
         }
 
@@ -28,7 +31,8 @@ namespace Roguelike.Scene.MainMenu {
         {
             return new IController[] {
                 new MenuController(),
-                new GameSettingController()
+                new GameSettingController(),
+                new MapSelectController()
             };
         }
 
@@ -36,6 +40,7 @@ namespace Roguelike.Scene.MainMenu {
         {
             _menu.SetView(_view.MenuView);
             _gameSetting.SetView(_view.GameSettingView);
+            _mapSelect.SetView(_view.MapSelectView);
             yield return null;
         }
 

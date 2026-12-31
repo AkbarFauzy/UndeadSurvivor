@@ -36,13 +36,11 @@ namespace Roguelike.Module.PassiveTree
         private readonly Dictionary<PassiveNode, PassiveNodeView> _nodes = new Dictionary<PassiveNode, PassiveNodeView>();
         private readonly List<(Image Line, PassiveNode From, PassiveNode To)> _links = new List<(Image, PassiveNode, PassiveNode)>();
         private UnityAction _onToggle;
-        private UnityAction _onClose;
         private UnityAction<PassiveNode> _onSelectNode;
 
         public void SetCallbacks(UnityAction onToggle, UnityAction onClose, UnityAction<PassiveNode> onSelectNode, UnityAction onTake)
         {
             _onToggle = onToggle;
-            _onClose = onClose;
             _onSelectNode = onSelectNode;
             _openButton.onClick.AddListener(onToggle);
             _closeButton.onClick.AddListener(onClose);
@@ -140,11 +138,7 @@ namespace Roguelike.Module.PassiveTree
 
         private void Update()
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null) return;
-
-            if (keyboard.tKey.wasPressedThisFrame) _onToggle?.Invoke();
-            else if (keyboard.escapeKey.wasPressedThisFrame) _onClose?.Invoke();
+            if (Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame) _onToggle?.Invoke();
         }
     }
 }

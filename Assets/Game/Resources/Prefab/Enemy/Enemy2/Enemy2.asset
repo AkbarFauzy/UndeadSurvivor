@@ -17,7 +17,6 @@ MonoBehaviour:
   Exp: 2
   Health: 5
   PoolSize: 20
-  SpawnAt: 45
   IsRespawn: 1
   StartCount: 2
   RampDuration: 150

@@ -13,7 +13,7 @@ namespace Roguelike.Module.PassiveTree
         {
             // The view draws the nodes as soon as it gets the model.
             _model.SetNodes(view.Tree.Nodes);
-            view.SetCallbacks(OnToggle, OnClose, OnSelectNode, OnTakeSelected);
+            view.SetCallbacks(OnToggle, Close, OnSelectNode, OnTakeSelected);
             base.SetView(view);
         }
 
@@ -34,7 +34,7 @@ namespace Roguelike.Module.PassiveTree
         {
             if (_model.IsOpen)
             {
-                OnClose();
+                Close();
                 return;
             }
 
@@ -45,7 +45,7 @@ namespace Roguelike.Module.PassiveTree
             _model.SetIsOpen(true);
         }
 
-        private void OnClose()
+        public void Close()
         {
             if (!_model.IsOpen) return;
 

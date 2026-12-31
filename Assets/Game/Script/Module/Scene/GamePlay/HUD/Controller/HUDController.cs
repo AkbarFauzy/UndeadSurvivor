@@ -4,8 +4,6 @@ using UnityEngine;
 using UnityEngine.UI;
 using Agate.MVC.Base;
 using Roguelike.Message;
-using Roguelike.Utility;
-using Roguelike.Boot;
 using Roguelike.Module.Weapon;
 
 namespace Roguelike.Module.HUD 
@@ -22,7 +20,7 @@ namespace Roguelike.Module.HUD
         public override void SetView(HUDView view)
         {
             base.SetView(view);
-            view.SetCallbacks(PlayTimer, OnGamePause, OnGoToMainMenu);
+            view.SetCallbacks(PlayTimer);
             Time.timeScale = 1;
             SetPowerUpCard();
         }
@@ -105,19 +103,9 @@ namespace Roguelike.Module.HUD
             _model.AddTime(Time.deltaTime);
         }
 
-        public void OnGamePause() {
-            Publish<ShowGamePauseMessage>(new ShowGamePauseMessage());
-        }
-
         public void OnGameOver(GameOverMessage message)
         {
-            Time.timeScale = 0;
             _view.powerUpPanel.SetActive(false);
-            _view._gameOverPanel.SetActive(true);
-        }
-
-        public void OnGoToMainMenu() {
-            SceneLoader.Instance.LoadScene(GameScene.MainMenu);
         }
 
     }

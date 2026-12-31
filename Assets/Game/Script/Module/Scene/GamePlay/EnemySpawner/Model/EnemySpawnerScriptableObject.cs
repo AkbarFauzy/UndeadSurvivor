@@ -12,7 +12,6 @@ namespace Roguelike.Module.EnemySpawner {
         public float Health;
         [Tooltip("Most enemies of this type alive at once.")]
         public int PoolSize;
-        public float SpawnAt;
         public bool IsRespawn;
         [Tooltip("Enemies alive when this type first appears. Only used when IsRespawn is on.")]
         public int StartCount;

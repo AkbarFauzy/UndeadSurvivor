@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b37cd8ffd8209f0f21160562db9fc08a, type: 3}
+  m_Name: Map1_QuietMeadow
+  m_EditorClassIdentifier: 
+  Name: Quiet Meadow
+  Description: 'A gentle start. The boss comes after 2:30.'
+  GroundColor: {r: 1, g: 1, b: 1, a: 1}
+  EnemyHealth: 1
+  EnemyDamage: 1
+  EnemySpeed: 1
+  Enemies:
+  - Enemy: {fileID: 11400000, guid: 996d548637d1b3d4db98575fdc55f8e8, type: 2}
+    SpawnAt: 0
+    IsFinalBoss: 0
+  - Enemy: {fileID: 11400000, guid: 8022139a921b9714da9dc6c51b9b3bad, type: 2}
+    SpawnAt: 45
+    IsFinalBoss: 0
+  - Enemy: {fileID: 11400000, guid: 434e2ef2a74292641a5cd5013a243cd2, type: 2}
+    SpawnAt: 150
+    IsFinalBoss: 1
+  Obstacles: []
