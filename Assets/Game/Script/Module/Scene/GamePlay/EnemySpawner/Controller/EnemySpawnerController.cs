@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.MapProgress;
 using Roguelike.Module.Enemy;
 using Roguelike.Message;
 
@@ -9,6 +10,9 @@ using Roguelike.Message;
 namespace Roguelike.Module.EnemySpawner {
     public class EnemySpawnerController : ObjectController<EnemySpawnerController, EnemySpawnerModel, IEnemySpawnerModel, EnemySpawnerView>
     {
+        private MapProgressController _mapProgress;
+        private GameObject _finalBoss;
+
         public override IEnumerator Finalize()
         {
             yield return base.Finalize();
@@ -23,7 +27,9 @@ namespace Roguelike.Module.EnemySpawner {
 
         private void InitPoolObject()
         {
-            foreach (var _enemy in _view.Enemy) {
+            MapScriptableObject map = _mapProgress.Model.Selected;
+            foreach (var mapEnemy in map.Enemies) {
+                EnemySpawnerScriptableObject _enemy = mapEnemy.Enemy;
                 List<GameObject> EnemyInWaiting = new List<GameObject>();
                 for (int i = 0; i < _enemy.PoolSize; i++)
                 {
@@ -33,16 +39,17 @@ namespace Roguelike.Module.EnemySpawner {
                     EnemyView enemyView = enemy.GetComponent<EnemyView>();
                     EnemyController enemyController = new EnemyController();
                     InjectDependencies(enemyController);
-                    enemyModel.Init(_enemy);
+                    enemyModel.Init(_enemy, map);
                     enemyController.Init(enemyModel, enemyView, this);
                     EnemyInWaiting.Add(enemy);
                     enemy.SetActive(false);
+                    if (mapEnemy.IsFinalBoss) _finalBoss = enemy;
                 }
-                _view.StartCoroutine(SpawnEnemies(EnemyInWaiting, _enemy));
+                _view.StartCoroutine(SpawnEnemies(EnemyInWaiting, _enemy, mapEnemy.SpawnAt));
             }
         }
-        private IEnumerator SpawnEnemies(List<GameObject> enemies, EnemySpawnerScriptableObject stat) {
-            yield return new WaitForSeconds(stat.SpawnAt);
+        private IEnumerator SpawnEnemies(List<GameObject> enemies, EnemySpawnerScriptableObject stat, float spawnAt) {
+            yield return new WaitForSeconds(spawnAt);
 
             if (stat.IsRespawn)
             {
@@ -114,6 +121,7 @@ namespace Roguelike.Module.EnemySpawner {
             GameObject enemy = message.Enemy;
             _model.RemoveEnemy(enemy);
             enemy.SetActive(false);
+            if (enemy == _finalBoss) Publish<GameWonMessage>(new GameWonMessage());
         }
 
         public void OnTimer() {

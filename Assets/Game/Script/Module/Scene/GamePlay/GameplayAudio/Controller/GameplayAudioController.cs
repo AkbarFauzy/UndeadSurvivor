@@ -32,6 +32,11 @@ namespace Roguelike.Module.GameplayAudio {
             _view.PlayGameOverSfx();
         }
 
+        public void OnGameWon(GameWonMessage message)
+        {
+            _view.PlayWinSfx();
+        }
+
         public void OnPlayerLevelUp(PlayerLevelUpMessage message)
         {
             _view.PlayLevelUpSfx();

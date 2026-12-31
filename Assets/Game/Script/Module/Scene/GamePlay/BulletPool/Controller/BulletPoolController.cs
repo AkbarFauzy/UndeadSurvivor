@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Stats;
 using Roguelike.Module.Weapon;
 
 namespace Roguelike.Module.Bullet 
@@ -9,6 +10,7 @@ namespace Roguelike.Module.Bullet
     public class BulletPoolController : ObjectController<BulletPoolController, BulletPoolModel, IBulletPoolModel, BulletPoolView>
     {
         private WeaponController _weaponController;
+        private StatsController _stats;
 
         public void Init(BulletPoolModel model, BulletPoolView view, WeaponController weaponController)
         {
@@ -30,45 +32,57 @@ namespace Roguelike.Module.Bullet
             _model.SetBulletDamage(_weaponController.Model.Damage);
         }
 
+        public void ApplyStats()
+        {
+            _model.SetFireInterval(1f / _stats.Get(StatType.AttackSpeed, 1f));
+            _model.SetExtraBullets(Mathf.RoundToInt(_stats.Get(StatType.Projectiles, 0f)));
+        }
+
         public void InitPoolBullet()
         {
             _model.SetBulletPrefab(_view.BulletPrefab);
             for (int i = 0; i < _model.PoolSize; i++)
             {
-                GameObject bulletPrefab = _model.BulletPrefab;
-                GameObject bullet = Object.Instantiate(bulletPrefab, _view.transform);
-                BulletView bulletView = bullet.GetComponent<BulletView>();
-                BulletController bulletController = new BulletController();
-                InjectDependencies(bulletController);
-                bulletController.Init(bulletView, this);
-                DespawnBullet(bullet);
+                AddBullet();
             }
+        }
+
+        private void AddBullet()
+        {
+            GameObject bulletPrefab = _model.BulletPrefab;
+            GameObject bullet = Object.Instantiate(bulletPrefab, _view.transform);
+            BulletView bulletView = bullet.GetComponent<BulletView>();
+            BulletController bulletController = new BulletController();
+            InjectDependencies(bulletController);
+            bulletController.Init(bulletView, this);
+            DespawnBullet(bullet);
         }
 
         private void OnSpawnBullet()
         {
+            int bullets = 1;
             switch (_weaponController.Model.WeaponLevel) {
                 case 2:
-                    _view.StartCoroutine(ConsecutiveShoot(3));
+                    bullets = 3;
                     break;
                 case 3:
-                    _view.StartCoroutine(ConsecutiveShoot(5));
-                    break;
-                default:
-                    SpawnBullet();
+                    bullets = 5;
                     break;
             }
+            _view.StartCoroutine(ConsecutiveShoot(bullets + _model.ExtraBullets));
         }
 
         private IEnumerator ConsecutiveShoot(int bulletPerShoot) {
             for (int i = 0; i < bulletPerShoot; i++)
             {
                 SpawnBullet();
-                yield return new WaitForSeconds(0.2f);
+                yield return new WaitForSeconds(0.2f * _model.FireInterval);
             }
         }
 
         private void SpawnBullet() {
+            // Bonuses can put more bullets in the air than the pool started with.
+            if (_model.GetCurrentPoolSize() == 0) AddBullet();
             GameObject bullet = _model.DequeueBullet();
             if (bullet != null)
             {

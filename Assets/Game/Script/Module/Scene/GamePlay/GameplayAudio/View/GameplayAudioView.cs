@@ -12,6 +12,8 @@ namespace Roguelike.Module.GameplayAudio {
         private AudioSource _levelUpSfx;
         [SerializeField]
         private AudioSource _gameOverSfx;
+        [SerializeField]
+        private AudioSource _winSfx;
 
         public void PlayBGMSfx()
         {
@@ -26,6 +28,10 @@ namespace Roguelike.Module.GameplayAudio {
             _gameOverSfx.Play();
         }
 
+        public void PlayWinSfx() {
+            _winSfx.Play();
+        }
+
         protected override void InitRenderModel(IGameplayAudioModel model)
         {
           
@@ -36,6 +42,7 @@ namespace Roguelike.Module.GameplayAudio {
             _bgmSfx.mute = model.IsBgmMuted;
             _levelUpSfx.mute = model.IsMuted;
             _gameOverSfx.mute = model.IsMuted;
+            _winSfx.mute = model.IsMuted;
         }
     }
 }

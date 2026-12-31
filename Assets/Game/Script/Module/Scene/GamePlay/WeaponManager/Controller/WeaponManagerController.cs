@@ -53,6 +53,14 @@ namespace Roguelike.Module.Weapon {
             Publish<PowerUpSelectionMessage>(new PowerUpSelectionMessage(selectedWeapons));
         }
 
+        public void OnStatsChanged(StatsChangedMessage message)
+        {
+            foreach (var weapon in _model.ActiveWeapons.Values)
+            {
+                weapon.ApplyStats();
+            }
+        }
+
         public void UpdateWeapons(PowerUpSelectedMessage message) {
             var weaponName = message.PowerUp.Model.WeaponName;
             if (_model.ActiveWeapons.ContainsKey(weaponName))

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.MapProgress;
 using Roguelike.Module.EnemySpawner;
 
 namespace Roguelike.Module.Enemy 
@@ -17,9 +18,10 @@ namespace Roguelike.Module.Enemy
         public bool IsRespawn { get; private set; }
         public Transform PlayerPosition { get; private set; } = GameObject.FindGameObjectWithTag("Player").transform;
 
-        public void Init(EnemySpawnerScriptableObject stat) {
-            SetHealth(stat.Health);
-            SetDamage(stat.Damage);
+        public void Init(EnemySpawnerScriptableObject stat, MapScriptableObject map) {
+            SetHealth(stat.Health * map.EnemyHealth);
+            SetDamage(stat.Damage * map.EnemyDamage);
+            SetSpeed(Speed * map.EnemySpeed);
             SetIsRespawn(stat.IsRespawn);
             SetExp(stat.Exp);
         }
@@ -46,6 +48,12 @@ namespace Roguelike.Module.Enemy
         public void AddSpeed(int value)
         {
             Speed += value;
+            SetDataAsDirty();
+        }
+
+        public void SetSpeed(float speed)
+        {
+            Speed = speed;
             SetDataAsDirty();
         }
 

@@ -8,6 +8,7 @@ using Roguelike.Module.Bullet;
 using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.Exp;
 using Roguelike.Module.Player;
+using Roguelike.Module.Stats;
 using Roguelike.Module.Weapon;
 
 namespace Roguelike.Tests
@@ -165,7 +166,9 @@ namespace Roguelike.Tests
         {
             var player = new PlayerController();
             Context.Instance.RegisterDependencies(typeof(LevelManagerController), levelManager);
+            Context.Instance.RegisterDependencies(typeof(StatsController), new StatsController());
             Context.Instance.InjectDependencies(player);
+            Context.Instance.UnregisterDependencies(typeof(StatsController));
             Context.Instance.UnregisterDependencies(typeof(LevelManagerController));
             ((PlayerModel)player.Model).SetHealth(10f);
             return player;

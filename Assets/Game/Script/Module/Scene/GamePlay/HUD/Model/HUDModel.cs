@@ -9,7 +9,7 @@ namespace Roguelike.Module.HUD
 {
     public class HUDModel : BaseModel, IHUDModel
     {
-        public int Level { get; private set; }
+        public int Level { get; private set; } = 1;
         public float Time { get; private set; }
         public List<PowerUpCardController> PowerUpCards { get; private set; } = new List<PowerUpCardController>();
 
