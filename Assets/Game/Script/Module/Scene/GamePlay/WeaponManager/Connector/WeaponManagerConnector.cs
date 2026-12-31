@@ -15,6 +15,7 @@ namespace Roguelike.Module.Weapon
             Subscribe<ShowPowerUpOptionsMessage>(_weaponManager.OnShowPowerUpOptions);
             Subscribe<PowerUpSelectedMessage>(_weaponManager.UpdateWeapons);
             Subscribe<StatsChangedMessage>(_weaponManager.OnStatsChanged);
+            Subscribe<GameOverMessage>(_weaponManager.OnGameOver);
         }
 
         protected override void Disconnect()
@@ -22,6 +23,7 @@ namespace Roguelike.Module.Weapon
             Unsubscribe<ShowPowerUpOptionsMessage>(_weaponManager.OnShowPowerUpOptions);
             Unsubscribe<PowerUpSelectedMessage>(_weaponManager.UpdateWeapons);
             Unsubscribe<StatsChangedMessage>(_weaponManager.OnStatsChanged);
+            Unsubscribe<GameOverMessage>(_weaponManager.OnGameOver);
         }
     }
 }

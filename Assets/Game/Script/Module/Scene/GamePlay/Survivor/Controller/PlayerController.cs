@@ -82,7 +82,7 @@ namespace Roguelike.Module.Player
 
             _model.TakeDamage(_stats.Get(StatType.DamageTaken, message.Damage));
             if (_model.CurrentHealth <= 0) {                                    
-                _view.ShowDeath();
+                if (_view != null) _view.ShowDeath();
                 Publish<GameOverMessage>(new GameOverMessage());
                 return;
             }

@@ -82,6 +82,12 @@ namespace Roguelike.Module.Weapon {
             }
         }
 
+        // The drones fly free of the knight, so they are not hidden with it.
+        public void OnGameOver(GameOverMessage message)
+        {
+            foreach (Renderer weapon in _view.GetComponentsInChildren<Renderer>()) weapon.enabled = false;
+        }
+
         public void UpdateWeapons(PowerUpSelectedMessage message) {
             if (message.PowerUp.Gem != null)
             {
