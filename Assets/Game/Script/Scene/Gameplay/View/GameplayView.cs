@@ -6,6 +6,7 @@ using Roguelike.Module.Exp;
 using Roguelike.Module.HUD;
 using Roguelike.Module.ObstacleSpawner;
 using Roguelike.Module.Arena;
+using Roguelike.Module.ItemDrop;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Run;
 using Roguelike.Module.EnemySpawner;
@@ -40,6 +41,8 @@ namespace Roguelike.Scene.Gameplay {
         public ArenaView ArenaView;
         [SerializeField]
         public RunView RunView;
+        [SerializeField]
+        public ItemDropPoolView ItemDropPoolView;
 
     }
 }

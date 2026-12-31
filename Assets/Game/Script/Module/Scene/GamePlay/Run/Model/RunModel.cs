@@ -8,6 +8,7 @@ namespace Roguelike.Module.Run
         public string MapName { get; private set; }
         public bool HasNextMap { get; private set; }
         public int Kills { get; private set; }
+        public int ItemsFound { get; private set; }
         public int Level { get; private set; }
         public float Time { get; private set; }
 
@@ -21,6 +22,12 @@ namespace Roguelike.Module.Run
         public void AddKill()
         {
             Kills++;
+            SetDataAsDirty();
+        }
+
+        public void AddItem()
+        {
+            ItemsFound++;
             SetDataAsDirty();
         }
 

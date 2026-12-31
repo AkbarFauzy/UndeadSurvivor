@@ -51,7 +51,7 @@ namespace Roguelike.Module.Run
             if (model.State == RunState.Playing) return;
 
             _titleText.text = GetTitle(model.State);
-            _statsText.text = $"{model.MapName}\nTime {Mathf.FloorToInt(model.Time / 60f):00}:{Mathf.FloorToInt(model.Time % 60f):00}\nLevel {model.Level}\nKills {model.Kills}";
+            _statsText.text = $"{model.MapName}\nTime {Mathf.FloorToInt(model.Time / 60f):00}:{Mathf.FloorToInt(model.Time % 60f):00}\nLevel {model.Level}\nKills {model.Kills}   Items {model.ItemsFound}";
             _resumeButton.gameObject.SetActive(model.State == RunState.Paused);
             _nextMapButton.gameObject.SetActive(model.State == RunState.Won && model.HasNextMap);
         }
