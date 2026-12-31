@@ -25,6 +25,7 @@ namespace Roguelike.Module.Equipment
         private void OnClose()
         {
             _model.SetIsOpen(false);
+            Publish<HideEquipmentMessage>(new HideEquipmentMessage());
         }
 
         private void OnSelect(Item item)

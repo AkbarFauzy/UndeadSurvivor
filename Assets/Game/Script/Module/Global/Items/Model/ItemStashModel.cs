@@ -18,6 +18,8 @@ namespace Roguelike.Module.Items
         public ItemListScriptableObject List { get; private set; }
         public IReadOnlyList<Item> Items => _items;
         public bool IsFull => _items.Count >= List.StashSize;
+        // There is an item for a slot where nothing is worn.
+        public bool CanFillEmptySlot => _items.Exists(item => GetEquipped(item.Base.Slot) == null);
 
         public void SetList(ItemListScriptableObject list)
         {

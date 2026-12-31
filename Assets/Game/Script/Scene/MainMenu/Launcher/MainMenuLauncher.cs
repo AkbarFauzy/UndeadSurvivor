@@ -24,6 +24,7 @@ namespace Roguelike.Scene.MainMenu {
         protected override IConnector[] GetSceneConnectors()
         {
             return new IConnector[] {
+                new MenuConnector(),
                 new GameSettingConnector(),
                 new MapSelectConnector(),
                 new EquipmentConnector()

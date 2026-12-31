@@ -8,6 +8,7 @@ namespace Roguelike.Module.Items
         public ItemListScriptableObject List { get; }
         public IReadOnlyList<Item> Items { get; }
         public bool IsFull { get; }
+        public bool CanFillEmptySlot { get; }
         public Item GetEquipped(ItemSlot slot);
     }
 }
