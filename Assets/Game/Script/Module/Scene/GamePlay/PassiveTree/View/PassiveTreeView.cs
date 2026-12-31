@@ -133,6 +133,9 @@ namespace Roguelike.Module.PassiveTree
 
         private void Update()
         {
+            // Hidden while cards, the pause menu or a result are on screen.
+            _openButton.gameObject.SetActive(Time.timeScale > 0f);
+
             if (Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame) _onToggle?.Invoke();
         }
     }
