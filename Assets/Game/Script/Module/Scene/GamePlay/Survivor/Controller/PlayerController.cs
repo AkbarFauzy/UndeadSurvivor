@@ -22,7 +22,7 @@ namespace Roguelike.Module.Player
         public void OnMovePlayer(MovePlayerMessage message)
         {
             Vector2 direction = message.Direction;
-            rbody.velocity = direction * _model.Speed;
+            rbody.linearVelocity = direction * _model.Speed;
         }
 
         public void OnPickupExp(PickupExpOrbMessage message)
