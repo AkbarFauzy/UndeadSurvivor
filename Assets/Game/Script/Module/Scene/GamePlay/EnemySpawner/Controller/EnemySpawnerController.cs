@@ -126,6 +126,11 @@ namespace Roguelike.Module.EnemySpawner {
             if (enemy == _finalBoss) Publish<GameWonMessage>(new GameWonMessage());
         }
 
+        public bool TryGetNearestEnemy(Vector2 from, out Vector2 position)
+        {
+            return _model.TryGetNearestEnemy(from, out position);
+        }
+
         public void OnTimer() {
             _model.AddTime();
         }
