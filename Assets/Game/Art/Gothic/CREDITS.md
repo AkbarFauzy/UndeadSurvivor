@@ -1,5 +1,7 @@
 # Art credits
 
+The hell hound, ghost and demon sheets were brightened and given a thin lighter edge, so they show on dark floors.
+
 The packs below are CC0 (public domain dedication): free to use, edit and redistribute, no credit required. The fonts are under the SIL Open Font License 1.1, so keep their license files beside them. License texts are in `Licenses/` and `Fonts/`.
 
 | Pack | Artist | Source | Used for |
