@@ -10,6 +10,7 @@ namespace Roguelike.Module.Exp
         public override void SetView(LevelManagerView view)
         {
             base.SetView(view);
+            _model.SetBaseXP(view.Stats.BaseXP);
         }
 
         public int GetXPForLevel(int level) {

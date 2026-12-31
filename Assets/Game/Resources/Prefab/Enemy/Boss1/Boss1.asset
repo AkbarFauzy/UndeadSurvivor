@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Boss1
   m_EditorClassIdentifier: 
   EnemyPrefab: {fileID: 3054578400057537667, guid: fd8f6074be050134ba2f4aef79b7de19, type: 3}
-  Damage: 5
+  Damage: 3
   Exp: 100
   Health: 100
   PoolSize: 1
-  SpawnAt: 1
+  SpawnAt: 150
   IsRespawn: 0
+  StartCount: 1
+  RampDuration: 0
+  SpawnInterval: 0

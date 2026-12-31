@@ -6,6 +6,7 @@ namespace Roguelike.Module.Player {
     {
         public float CurrentHealth { get; private set; }
         public float MaxHealth { get; private set; } = 10f;
+        public float InvulnerableUntil { get; private set; }
         public int Experience { get; private set; }
         public int Level { get; private set; } = 1;
         public float Speed { get; private set; } = 5f;
@@ -14,6 +15,12 @@ namespace Roguelike.Module.Player {
         public void TakeDamage(float damage)
         {
             CurrentHealth -= damage;
+            SetDataAsDirty();
+        }
+
+        public void SetInvulnerableUntil(float time)
+        {
+            InvulnerableUntil = time;
             SetDataAsDirty();
         }
 

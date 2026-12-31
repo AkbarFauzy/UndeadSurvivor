@@ -5,6 +5,7 @@ using UnityEngine;
 using Agate.MVC.Base;
 using Roguelike.Message;
 using Roguelike.Module.Bullet;
+using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.Exp;
 using Roguelike.Module.Player;
 using Roguelike.Module.Weapon;
@@ -142,6 +143,22 @@ namespace Roguelike.Tests
                 Assert.AreEqual(1, gameOvers.Count);
                 Assert.AreEqual(1, player.Model.Level);
             });
+        }
+
+        [TestCase(0f, 4)]
+        [TestCase(50f, 12)]
+        [TestCase(100f, 20)]
+        [TestCase(500f, 20)]
+        public void EnemyTarget_RisesFromStartCountToPoolSize(float time, int expected)
+        {
+            var stat = ScriptableObject.CreateInstance<EnemySpawnerScriptableObject>();
+            stat.StartCount = 4;
+            stat.PoolSize = 20;
+            stat.RampDuration = 100f;
+
+            Assert.AreEqual(expected, stat.GetTargetAlive(time));
+
+            Object.DestroyImmediate(stat);
         }
 
         private static PlayerController NewPlayer(LevelManagerController levelManager)
