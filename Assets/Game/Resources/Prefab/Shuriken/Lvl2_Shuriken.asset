@@ -15,8 +15,8 @@ MonoBehaviour:
   Icon: {fileID: 21300000, guid: c8aa43d6ac1c4f2438906206ef5d3237, type: 3}
   WeaponName: 2
   WeaponType: 0
-  WeaponDescription: 
+  WeaponDescription: Adds a second shuriken and increases damage.
   NumberOfInstance: 0
-  Damage: 1
+  Damage: 2
   Multiplier: 1
   WeaponSize: 3

@@ -6,6 +6,7 @@ using Agate.MVC.Base;
 namespace Roguelike.Module.GameplayAudio {
     public interface IGameplayAudioModel : IBaseModel
     {
+        public bool IsBgmMuted { get; }
         public bool IsMuted { get; }
     }
 }

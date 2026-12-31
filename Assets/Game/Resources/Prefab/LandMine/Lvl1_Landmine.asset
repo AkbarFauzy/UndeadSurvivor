@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lvl1_Landmine
   m_EditorClassIdentifier: 
   Icon: {fileID: 21300000, guid: 36c1115c3c28d6b47a03591e2d34d4a6, type: 3}
-  WeaponDescription: 
+  WeaponDescription: Drops mines behind you that explode when an enemy steps on them.
   NumberOfInstance: 3
   Damage: 3
   Multiplier: 1

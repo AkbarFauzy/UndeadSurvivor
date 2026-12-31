@@ -33,7 +33,9 @@ namespace Roguelike.Module.GameplayAudio {
 
         protected override void UpdateRenderModel(IGameplayAudioModel model)
         {
-
+            _bgmSfx.mute = model.IsBgmMuted;
+            _levelUpSfx.mute = model.IsMuted;
+            _gameOverSfx.mute = model.IsMuted;
         }
     }
 }

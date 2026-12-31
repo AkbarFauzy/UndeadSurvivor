@@ -15,20 +15,31 @@ namespace Roguelike.Module.Weapon {
             _model.SetObjectDamage(_weaponController.Model.CurrentStat.Damage);
             _model.SetPoolSize(_weaponController.Model.CurrentStat.NumberOfInstance);
             _model.SetObjectOnFieldCount(_weaponController.Model.CurrentStat.NumberOfInstance);
-            Debug.Log("Number of Object :"+_weaponController.Model.CurrentStat.NumberOfInstance);
             SetView(view);
         }
 
         public override void SetView(WeaponSpawnerPoolView view)
         {
             base.SetView(view);
-            InitPoolObject();
+            AddPoolObjects(_model.PoolSize);
             _view.SetCallbacks(OnSpawnBullet);
         }
 
-        public void InitPoolObject()
+        public void OnWeaponLevelUp()
         {
-            for (int i = 0; i < _model.PoolSize; i++)
+            int addedObjects = _weaponController.Model.CurrentStat.NumberOfInstance - _model.PoolSize;
+            _model.SetObjectDamage(_weaponController.Model.Damage);
+            if (addedObjects > 0)
+            {
+                _model.SetPoolSize(_model.PoolSize + addedObjects);
+                _model.SetObjectOnFieldCount(_model.ObjectOnFieldCount + addedObjects);
+                AddPoolObjects(addedObjects);
+            }
+        }
+
+        private void AddPoolObjects(int count)
+        {
+            for (int i = 0; i < count; i++)
             {
                 GameObject objectPrefab = _view.ObjectPrefab;
                 GameObject objectInstance = Object.Instantiate(objectPrefab, _view.transform);
@@ -45,7 +56,7 @@ namespace Roguelike.Module.Weapon {
                         break;
                 }
 
-                objectInstance.SetActive(false);
+                DespawnObject(objectInstance);
             }
         }
 
@@ -57,6 +68,8 @@ namespace Roguelike.Module.Weapon {
         private void SpawnObject()
         {
             GameObject bullet = _model.DequeueBullet();
+            if (bullet == null) return;
+
             bullet.transform.position = _model.SpawnPoint.position;
             bullet.SetActive(true);
         }

@@ -25,6 +25,15 @@ namespace Roguelike.Module.Input
             _inputActionsManager.Player.Enable();
         }
 
+        public override IEnumerator Terminate()
+        {
+            _inputActionsManager.Player.Move.performed -= OnMove;
+            _inputActionsManager.Player.Move.canceled -= OnMoveCanceled;
+            _inputActionsManager.Player.Disable();
+            _inputActionsManager.Dispose();
+            yield return base.Terminate();
+        }
+
         private void OnMove(InputAction.CallbackContext context)
         {
             if (isPaused) return;

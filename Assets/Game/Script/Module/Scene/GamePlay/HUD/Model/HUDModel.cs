@@ -13,6 +13,14 @@ namespace Roguelike.Module.HUD
         public float Time { get; private set; }
         public List<PowerUpCardController> PowerUpCards { get; private set; } = new List<PowerUpCardController>();
 
+        public int PendingPowerUps { get; private set; }
+
+        public void SetPendingPowerUps(int count)
+        {
+            PendingPowerUps = count;
+            SetDataAsDirty();
+        }
+
         public void SetLevel(int lvl)
         {
             Level = lvl;

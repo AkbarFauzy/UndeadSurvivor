@@ -15,6 +15,7 @@ namespace Roguelike.Module.EnemySpawner
 
         protected override void Disconnect()
         {
+            Unsubscribe<EnemyDefeatedMessage>(_enemySpawner.OnEnemyDied);
             Unsubscribe<GameOverMessage>(_enemySpawner.OnGameOver);
         }
     }

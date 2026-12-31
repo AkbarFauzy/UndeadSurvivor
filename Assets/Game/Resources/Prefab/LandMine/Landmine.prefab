@@ -65,4 +65,3 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ObjectPrefab: {fileID: 9024742968376705399, guid: 15e270872ba43b24b9022726b631ff20, type: 3}
   spawnInterval: 3
-  numberOfObjectOnField: 3

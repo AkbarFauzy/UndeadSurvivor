@@ -28,7 +28,8 @@ namespace Roguelike.Module.GameplayCamera
             transform.position = _model.TargetPosition;
         }
 
-        private void Update()
+        // After all movement for the frame, so the camera does not lag behind the player.
+        private void LateUpdate()
         {
             _onCameraMove?.Invoke();
         }
