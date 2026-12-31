@@ -30,6 +30,7 @@ namespace Roguelike.Module.HUD
             _model.SetName(model.WeaponName);
             _model.SetDescription(model.NextLevelDescription);
             _model.SetIcon(model.Icon);
+            _model.SetNextLevel(model.WeaponLevel + 1);
             _view.gameObject.SetActive(true);
         }
 

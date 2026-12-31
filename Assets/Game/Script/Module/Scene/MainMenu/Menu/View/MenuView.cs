@@ -22,6 +22,10 @@ namespace Roguelike.Module.Menu
             _playButton.onClick.AddListener(onPlay);
             _settingButton.onClick.AddListener(onSetting);
             _exitGameButton.onClick.AddListener(onExit);
+#if UNITY_WEBGL
+            // A browser tab cannot be closed from inside the game.
+            _exitGameButton.gameObject.SetActive(false);
+#endif
         }
 
     }
