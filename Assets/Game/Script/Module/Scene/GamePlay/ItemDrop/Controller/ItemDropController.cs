@@ -44,7 +44,13 @@ namespace Roguelike.Module.ItemDrop
 
         private void OnTouchPlayer()
         {
-            if (_model.Item == null || !_pool.Collect(_model.Item)) return;
+            if (_model.Item == null) return;
+            if (!_pool.Collect(_model.Item))
+            {
+                // The stash filled up while it was flying: leave it here instead of pulling it along.
+                _model.SetTarget(null);
+                return;
+            }
 
             _view.gameObject.SetActive(false);
             _model.SetItem(null);

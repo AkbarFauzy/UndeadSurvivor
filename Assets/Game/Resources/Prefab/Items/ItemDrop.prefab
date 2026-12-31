@@ -280,3 +280,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _icon: {fileID: 234895386349777937}
   _frame: {fileID: 807567266831908420}
+  _plainFrame: {fileID: 1199362202, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
+  _rareFrame: {fileID: -522626384, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
