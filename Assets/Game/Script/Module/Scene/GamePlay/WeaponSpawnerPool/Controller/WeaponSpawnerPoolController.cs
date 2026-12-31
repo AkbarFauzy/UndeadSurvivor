@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Enemy;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon { 
@@ -63,6 +64,11 @@ namespace Roguelike.Module.Weapon {
 
                 DespawnObject(objectInstance);
             }
+        }
+
+        public void Hit(EnemyView enemy)
+        {
+            _weaponController.Hit(enemy, _model.ObjectDamage);
         }
 
         private void OnSpawnBullet()

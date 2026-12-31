@@ -18,6 +18,48 @@ namespace Roguelike.Module.Enemy
         public bool IsRespawn { get; private set; }
         public Transform PlayerPosition { get; private set; } = GameObject.FindGameObjectWithTag("Player").transform;
 
+        private float _burnPerSecond;
+        private float _burnTimeLeft;
+        private float _chill;
+        private float _chillTimeLeft;
+        public bool IsBurning => _burnTimeLeft > 0f;
+        public bool IsChilled => _chillTimeLeft > 0f;
+        public float MoveSpeed => IsChilled ? Speed * (1f - _chill / 100f) : Speed;
+
+        // Only the strongest burn counts, and only the strongest chill.
+        public void Burn(float damagePerSecond, float duration)
+        {
+            if (IsBurning && damagePerSecond < _burnPerSecond) return;
+
+            _burnPerSecond = damagePerSecond;
+            _burnTimeLeft = duration;
+            SetDataAsDirty();
+        }
+
+        public void Chill(float percent, float duration)
+        {
+            if (IsChilled && percent < _chill) return;
+
+            _chill = Mathf.Min(percent, 100f);
+            _chillTimeLeft = duration;
+            SetDataAsDirty();
+        }
+
+        public void PassEffectTime(float time)
+        {
+            if (IsBurning)
+            {
+                Health -= _burnPerSecond * Mathf.Min(time, _burnTimeLeft);
+                _burnTimeLeft -= time;
+                SetDataAsDirty();
+            }
+            if (IsChilled)
+            {
+                _chillTimeLeft -= time;
+                SetDataAsDirty();
+            }
+        }
+
         public void Init(EnemySpawnerScriptableObject stat, MapScriptableObject map) {
             SetHealth(stat.Health * map.EnemyHealth);
             SetDamage(stat.Damage * map.EnemyDamage);
@@ -66,6 +108,8 @@ namespace Roguelike.Module.Enemy
 
         public void ResetHealth() {
             Health = BaseHealth;
+            _burnTimeLeft = 0f;
+            _chillTimeLeft = 0f;
             SetDataAsDirty();
         }
 

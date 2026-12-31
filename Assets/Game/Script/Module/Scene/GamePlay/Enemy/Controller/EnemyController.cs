@@ -26,12 +26,13 @@ namespace Roguelike.Module.Enemy {
         public override void SetView(EnemyView view)
         {
             base.SetView(view);
-            view.SetCallbacks(OnTakeDamage, OnMove, OnDamagingPlayer);
+            view.SetCallbacks(OnTakeDamage, OnMove, OnDamagingPlayer, OnTick);
+            view.SetEffectCallbacks(_model.Burn, _model.Chill);
         }
 
         private void OnMove(Transform playerPosition)
         {
-            Vector3 pos = Vector3.MoveTowards(_view.transform.position, playerPosition.position, _model.Speed * Time.fixedDeltaTime);
+            Vector3 pos = Vector3.MoveTowards(_view.transform.position, playerPosition.position, _model.MoveSpeed * Time.fixedDeltaTime);
             _view.rbody.MovePosition(pos);
         }
 
@@ -39,11 +40,23 @@ namespace Roguelike.Module.Enemy {
         {
             _model.TakeDamage(damage);
             _anim.SetTrigger("Hit");
-            if (_model.Health <= 0)
-            {
-                OnEnemyDied(_view.gameObject);
-                _model.ResetHealth();
-            }
+            DieWithoutHealth();
+        }
+
+        private void OnTick()
+        {
+            if (!_model.IsBurning && !_model.IsChilled) return;
+
+            _model.PassEffectTime(Time.deltaTime);
+            DieWithoutHealth();
+        }
+
+        private void DieWithoutHealth()
+        {
+            if (_model.Health > 0) return;
+
+            OnEnemyDied(_view.gameObject);
+            _model.ResetHealth();
         }
 
         private void OnDamagingPlayer() {

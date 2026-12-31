@@ -4,9 +4,9 @@ namespace Roguelike.Message
 {
     public struct PowerUpSelectionMessage
     {
-        public WeaponController[] PowerUpSelection { get; }
+        public PowerUpOption[] PowerUpSelection { get; }
 
-        public PowerUpSelectionMessage(WeaponController[] powerUpSelection)
+        public PowerUpSelectionMessage(PowerUpOption[] powerUpSelection)
         {
             PowerUpSelection = powerUpSelection;
         }

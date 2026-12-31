@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ead685b230c3b7e0ade9c3ff354822cd, type: 3}
+  m_Name: Shockwave
+  m_EditorClassIdentifier: 
+  Name: Shockwave
+  Icon: {fileID: -1155795190, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
+  Weapons: 0000000002000000030000000400000005000000
+  Modifiers:
+  - Stat: 16
+    Type: 0
+    Value: 40

@@ -3,6 +3,7 @@ using Agate.MVC.Base;
 using Roguelike.Module.Enemy;
 using Roguelike.Module.Bullet;
 using Roguelike.Module.Stats;
+using Roguelike.Module.SupportGem;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon 
@@ -13,12 +14,14 @@ namespace Roguelike.Module.Weapon
         private BulletPoolController _bulletPoolController;
         private WeaponSpawnerPoolController _spawnerPoolController;
         private StatsController _stats;
+        private HitEffectSettings _hitEffects;
         private Animator _anim;
         // Scaled for area bonuses. The weapon's own scale is used by its animations.
         private Transform _areaRoot;
         private Vector3 _areaBaseScale;
 
-        public void Init(WeaponModel model, WeaponView view) {
+        public void Init(WeaponModel model, WeaponView view, HitEffectSettings hitEffects) {
+            _hitEffects = hitEffects;
             SetView(view);
             _model = model;
             _model.SetStats(_view.Stats);
@@ -66,7 +69,7 @@ namespace Roguelike.Module.Weapon
                     GundBitsModel gundBitsModel = new GundBitsModel();
                     _gundBitsController = new GundBitsController();
                     InjectDependencies(_gundBitsController);
-                    _gundBitsController.Init(gundBitsModel, bits);
+                    _gundBitsController.Init(gundBitsModel, bits, this);
                     _view.gameObject.SetActive(false);
                     break;
                 default:
@@ -82,7 +85,46 @@ namespace Roguelike.Module.Weapon
         }
 
         public void OnCollideWithEnemy(EnemyView enemy) {
-            enemy.OnTakeDamage?.Invoke(_stats.RollDamage(_model.Damage));
+            Hit(enemy, _model.Damage);
+        }
+
+        // One hit of this weapon, with the player's bonuses and the weapon's own gems.
+        public void Hit(EnemyView enemy, float baseDamage)
+        {
+            float damage = _stats.RollDamage(baseDamage, _model.GemModifiers);
+            Vector2 position = enemy.transform.position;
+
+            // Before the damage: an enemy that dies goes back to the pool without effects.
+            float burn = GetStat(StatType.Burn, 0f);
+            if (burn > 0f) enemy.OnBurn?.Invoke(damage * burn / 100f / _hitEffects.BurnDuration, _hitEffects.BurnDuration);
+            float chill = GetStat(StatType.Chill, 0f);
+            if (chill > 0f) enemy.OnChill?.Invoke(chill, _hitEffects.ChillDuration);
+
+            enemy.OnTakeDamage?.Invoke(damage);
+
+            float splash = GetStat(StatType.Splash, 0f);
+            if (splash > 0f) HitNearby(enemy, position, damage * splash / 100f);
+        }
+
+        private void HitNearby(EnemyView hitEnemy, Vector2 position, float damage)
+        {
+            foreach (Collider2D nearby in Physics2D.OverlapCircleAll(position, _hitEffects.SplashRadius))
+            {
+                if (!nearby.CompareTag("Enemy")) continue;
+
+                EnemyView enemy = nearby.GetComponent<EnemyView>();
+                if (enemy != null && enemy != hitEnemy) enemy.OnTakeDamage?.Invoke(damage);
+            }
+        }
+
+        public float GetStat(StatType stat, float baseValue)
+        {
+            return _stats.Get(stat, baseValue, _model.GemModifiers);
+        }
+
+        public void AddGem(SupportGemScriptableObject gem)
+        {
+            if (_model.AddGem(gem)) ApplyStats();
         }
 
         public void Activate() {
@@ -121,7 +163,7 @@ namespace Roguelike.Module.Weapon
 
         public void ApplyStats()
         {
-            float speed = _stats.Get(StatType.AttackSpeed, 1f);
+            float speed = GetStat(StatType.AttackSpeed, 1f);
             switch (_model.WeaponName)
             {
                 case WeaponName.DefaultWeapon:
@@ -138,7 +180,7 @@ namespace Roguelike.Module.Weapon
                     _anim.speed = speed;
                     break;
             }
-            ApplyArea(_stats.Get(StatType.Area, 1f));
+            ApplyArea(GetStat(StatType.Area, 1f));
         }
 
         private void ApplyArea(float area)

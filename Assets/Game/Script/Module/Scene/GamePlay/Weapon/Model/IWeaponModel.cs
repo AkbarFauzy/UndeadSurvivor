@@ -1,5 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Stats;
+using Roguelike.Module.SupportGem;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon {
@@ -15,6 +18,11 @@ namespace Roguelike.Module.Weapon {
         public float Multiplier { get; }
         public WeaponScriptableObject CurrentStat { get; }
         public bool IsMaxLevel { get; }
+        public IReadOnlyList<SupportGemScriptableObject> Gems { get; }
+        public IReadOnlyList<StatModifier> GemModifiers { get; }
+        // Every weapon level opens one more slot.
+        public int GemSlots { get; }
+        bool CanTakeGem(SupportGemScriptableObject gem);
         void LevelUpWeapon();
     }
 }

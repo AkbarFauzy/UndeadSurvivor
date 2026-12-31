@@ -8,11 +8,12 @@ namespace Roguelike.Module.Weapon {
     public class BitController : ObjectController<BitController, BitModel, IBitModel, BitView>
     {
         private Animator _anim;
-        private StatsController _stats;
-        private float Speed => _stats.Get(StatType.AttackSpeed, 1f);
+        private WeaponController _weapon;
+        private float Speed => _weapon.GetStat(StatType.AttackSpeed, 1f);
 
-        public void Init(BitModel model, BitView view)
+        public void Init(BitModel model, BitView view, WeaponController weapon)
         {
+            _weapon = weapon;
             SetView(view);
             _model = model;
             _anim = _view.gameObject.GetComponent<Animator>();

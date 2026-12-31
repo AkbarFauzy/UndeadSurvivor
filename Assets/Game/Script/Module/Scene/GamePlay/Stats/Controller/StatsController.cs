@@ -17,18 +17,18 @@ namespace Roguelike.Module.Stats
             Publish<StatsChangedMessage>(new StatsChangedMessage());
         }
 
-        public float Get(StatType stat, float baseValue)
+        public float Get(StatType stat, float baseValue, IReadOnlyList<StatModifier> extra = null)
         {
-            return _model.Get(stat, baseValue);
+            return _model.Get(stat, baseValue, extra);
         }
 
         // Damage of one hit, including a possible critical hit.
-        public float RollDamage(float baseDamage)
+        public float RollDamage(float baseDamage, IReadOnlyList<StatModifier> extra = null)
         {
-            float damage = Get(StatType.Damage, baseDamage);
-            if (Random.value * 100f < Get(StatType.CritChance, 0f))
+            float damage = Get(StatType.Damage, baseDamage, extra);
+            if (Random.value * 100f < Get(StatType.CritChance, 0f, extra))
             {
-                damage *= Get(StatType.CritDamage, BaseCritDamage) / 100f;
+                damage *= Get(StatType.CritDamage, BaseCritDamage, extra) / 100f;
             }
             return damage;
         }

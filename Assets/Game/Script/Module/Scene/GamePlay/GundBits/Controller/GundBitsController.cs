@@ -6,7 +6,7 @@ using Agate.MVC.Base;
 namespace Roguelike.Module.Weapon {
     public class GundBitsController : ObjectController<GundBitsController, GundBitsModel, IGundBitsModel, GundBitsView>
     {
-        public void Init(GundBitsModel model, GundBitsView view) {
+        public void Init(GundBitsModel model, GundBitsView view, WeaponController weapon) {
             SetView(view);
             _model = model;
             //Instantite bits
@@ -20,7 +20,7 @@ namespace Roguelike.Module.Weapon {
                 BitModel bitModel = new BitModel();
 
                 InjectDependencies(bitController);
-                bitController.Init(bitModel, bitView);
+                bitController.Init(bitModel, bitView, weapon);
                 bit.SetActive(false);
                 _model.AddBit(bit);
             }

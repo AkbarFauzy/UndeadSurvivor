@@ -5,7 +5,6 @@ using UnityEngine.Events;
 using UnityEngine.UI;
 using TMPro;
 using Agate.MVC.Base;
-using Roguelike.Utility;
 
 namespace Roguelike.Module.HUD 
 {
@@ -30,10 +29,12 @@ namespace Roguelike.Module.HUD
 
         protected override void UpdateRenderModel(IPowerUpCardModel model)
         {
-            Icon.sprite = model.Icon;
-            NameText.text = model.Name.GetTitle();
-            LevelText.text = model.NextLevel <= 1 ? "New" : $"Level {model.NextLevel}";
-            DescriptionText.text = model.Description;
+            if (model.Option == null) return;
+
+            Icon.sprite = model.Option.Icon;
+            NameText.text = model.Option.Title;
+            LevelText.text = model.Option.Label;
+            DescriptionText.text = model.Option.Description;
         }
 
     }

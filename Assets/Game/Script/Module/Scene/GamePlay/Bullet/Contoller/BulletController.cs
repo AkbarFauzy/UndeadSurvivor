@@ -4,14 +4,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Agate.MVC.Base;
 using Roguelike.Module.Enemy;
-using Roguelike.Module.Stats;
 
 namespace Roguelike.Module.Bullet 
 {
     public class BulletController : ObjectController<BulletController, BulletView>
     {
         private BulletPoolController _bulletPool;
-        private StatsController _stats;
+        private int _pierceLeft;
 
         public void Init(BulletView view, BulletPoolController pool) {
             _bulletPool = pool;
@@ -26,6 +25,7 @@ namespace Roguelike.Module.Bullet
 
         private void OnMoveBullet() 
         {
+            _pierceLeft = _bulletPool.Model.Pierce;
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 firePointPosition = _bulletPool.Model.SpawnPoint.position;
             Vector2 direction = (mousePosition - firePointPosition).normalized;
@@ -42,7 +42,12 @@ namespace Roguelike.Module.Bullet
             // Already spent on another enemy in this physics step.
             if (!_view.gameObject.activeSelf) return;
 
-            enemy.OnTakeDamage?.Invoke(_stats.RollDamage(_bulletPool.Model.BulletDamage));
+            _bulletPool.Hit(enemy);
+            if (_pierceLeft > 0)
+            {
+                _pierceLeft--;
+                return;
+            }
             OnDespawnBullet();
         }
 

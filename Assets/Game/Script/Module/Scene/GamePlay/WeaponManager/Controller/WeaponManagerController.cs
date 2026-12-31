@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
 using Roguelike.Message;
+using Roguelike.Module.SupportGem;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon {
@@ -11,6 +12,7 @@ namespace Roguelike.Module.Weapon {
         public override void SetView(WeaponManagerView view)
         {
             base.SetView(view);
+            _model.SetSupportGems(view.SupportGems);
             InitAvailableWeapon();
         }
 
@@ -23,7 +25,7 @@ namespace Roguelike.Module.Weapon {
                 WeaponController weaponController = new WeaponController();
 
                 InjectDependencies(weaponController);
-                weaponController.Init(weaponModel, weaponView);
+                weaponController.Init(weaponModel, weaponView, _view.SupportGems.HitEffects);
                 _model.AddAvailableWeapon(weaponController);
                 if (weaponController.Model.WeaponName == WeaponName.DefaultWeapon)
                 {
@@ -34,23 +36,42 @@ namespace Roguelike.Module.Weapon {
             }
         }
 
-        public WeaponController[] GenerateRandomWeaponSelection() {
-            List<WeaponController> _availableWeapon = new List<WeaponController>(_model.AvailableWeapon);
-            // Fewer than 3 weapons may be left to upgrade; never return empty slots.
-            WeaponController[] chosenWeapons = new WeaponController[Mathf.Min(3, _availableWeapon.Count)];
+        public PowerUpOption[] GeneratePowerUpSelection() {
+            List<PowerUpOption> weapons = new List<PowerUpOption>();
+            foreach (var weapon in _model.AvailableWeapon) weapons.Add(new PowerUpOption(weapon));
+            List<PowerUpOption> gems = GenerateGemOptions();
 
-            for (int i = 0; i < chosenWeapons.Length; i++) {
-                int selectedWeaponIndex = Random.Range(0, _availableWeapon.Count);
-                chosenWeapons[i] = _availableWeapon[selectedWeaponIndex];
-                _availableWeapon.RemoveAt(selectedWeaponIndex);
+            // Fewer than 3 choices may be left; never return empty slots.
+            PowerUpOption[] chosen = new PowerUpOption[Mathf.Min(3, weapons.Count + gems.Count)];
+            for (int i = 0; i < chosen.Length; i++) {
+                bool isGem = gems.Count > 0 && (weapons.Count == 0 || Random.value * 100f < _model.SupportGems.GemCardChance);
+                chosen[i] = TakeRandom(isGem ? gems : weapons);
             }
 
-            return chosenWeapons;
+            return chosen;
+        }
+
+        // One random gem for each weapon in use that has a free slot.
+        private List<PowerUpOption> GenerateGemOptions() {
+            List<PowerUpOption> options = new List<PowerUpOption>();
+            if (_model.SupportGems == null) return options;
+
+            foreach (var weapon in _model.ActiveWeapons.Values) {
+                List<SupportGemScriptableObject> gems = _model.SupportGems.Gems.FindAll(weapon.Model.CanTakeGem);
+                if (gems.Count > 0) options.Add(new PowerUpOption(weapon, TakeRandom(gems)));
+            }
+            return options;
+        }
+
+        private static T TakeRandom<T>(List<T> list) {
+            int index = Random.Range(0, list.Count);
+            T item = list[index];
+            list.RemoveAt(index);
+            return item;
         }
 
         public void OnShowPowerUpOptions(ShowPowerUpOptionsMessage message) {
-            var selectedWeapons = GenerateRandomWeaponSelection();
-            Publish<PowerUpSelectionMessage>(new PowerUpSelectionMessage(selectedWeapons));
+            Publish<PowerUpSelectionMessage>(new PowerUpSelectionMessage(GeneratePowerUpSelection()));
         }
 
         public void OnStatsChanged(StatsChangedMessage message)
@@ -62,7 +83,13 @@ namespace Roguelike.Module.Weapon {
         }
 
         public void UpdateWeapons(PowerUpSelectedMessage message) {
-            var weaponName = message.PowerUp.Model.WeaponName;
+            if (message.PowerUp.Gem != null)
+            {
+                message.PowerUp.Weapon.AddGem(message.PowerUp.Gem);
+                return;
+            }
+
+            var weaponName = message.PowerUp.Weapon.Model.WeaponName;
             if (_model.ActiveWeapons.ContainsKey(weaponName))
             {
                 var weapon = _model.ActiveWeapons[weaponName];
@@ -73,8 +100,8 @@ namespace Roguelike.Module.Weapon {
                 }
             }
             else {
-                _model.AddWeapon(message.PowerUp);
-                message.PowerUp.Activate();
+                _model.AddWeapon(message.PowerUp.Weapon);
+                message.PowerUp.Weapon.Activate();
             }
         }
     }

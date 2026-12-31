@@ -29,9 +29,23 @@ namespace Roguelike.Module.Stats
                 case ModifierType.More:
                     return $"{amount}% {(Value < 0f ? "less" : "more")} {GetStatName()}";
                 default:
-                    // These two are percentages themselves.
-                    string unit = Stat == StatType.CritChance || Stat == StatType.CritDamage ? "%" : "";
+                    string unit = IsPercentage() ? "%" : "";
                     return $"{sign}{amount}{unit} {GetStatName()}";
+            }
+        }
+
+        private bool IsPercentage()
+        {
+            switch (Stat)
+            {
+                case StatType.CritChance:
+                case StatType.CritDamage:
+                case StatType.Burn:
+                case StatType.Chill:
+                case StatType.Splash:
+                    return true;
+                default:
+                    return false;
             }
         }
 
@@ -51,6 +65,10 @@ namespace Roguelike.Module.Stats
                 case StatType.DamageTaken: return "damage taken";
                 case StatType.PickupRange: return "pickup range";
                 case StatType.Experience: return "experience gained";
+                case StatType.Pierce: return "enemies pierced per bullet";
+                case StatType.Burn: return "of hit damage as burning";
+                case StatType.Chill: return "slow on hit";
+                case StatType.Splash: return "of hit damage to enemies nearby";
                 default: return "damage";
             }
         }

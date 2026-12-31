@@ -73,7 +73,7 @@ namespace Roguelike.Module.HUD
         }
 
         public void OnPowerUpSelection(PowerUpSelectionMessage message) {
-            // Every weapon is at max level, so there is nothing to choose.
+            // Every weapon is at max level with full gem slots, so there is nothing to choose.
             if (message.PowerUpSelection.Length == 0) {
                 Publish<PlayerRestoreHealthMessage>(new PlayerRestoreHealthMessage());
                 return;
@@ -84,13 +84,13 @@ namespace Roguelike.Module.HUD
             Time.timeScale = 0;
         }
 
-        private void UpdatePowerUpCard(WeaponController[] weapons)
+        private void UpdatePowerUpCard(PowerUpOption[] options)
         {
             for (int i = 0; i < _model.PowerUpCards.Count; i++)
             {
-                if (i < weapons.Length)
+                if (i < options.Length)
                 {
-                    _model.PowerUpCards[i].UpdateCard(weapons[i]);
+                    _model.PowerUpCards[i].UpdateCard(options[i]);
                 }
                 else
                 {
