@@ -16,12 +16,6 @@ namespace Roguelike.Module.HUD {
         private TextMeshProUGUI _lvl;
         [SerializeField]
         private TextMeshProUGUI _time;
-        /*       [SerializeField]
-                 private Button _gamePauseButton;*/
-        [SerializeField]
-        public GameObject _gameOverPanel;
-        [SerializeField]
-        private Button _mainMenuButton;
 
         public GameObject powerUpPanel;
 
@@ -29,11 +23,9 @@ namespace Roguelike.Module.HUD {
     
         private UnityAction _timer;
 
-        public void SetCallbacks(UnityAction timer, UnityAction onGamePause, UnityAction onGoToMainMenu)
+        public void SetCallbacks(UnityAction timer)
         {
             _timer = timer;
-            /* _gamePauseButton.onClick.AddListener(onGamePause);*/
-            _mainMenuButton.onClick.AddListener(onGoToMainMenu);
         }
 
         protected override void InitRenderModel(IHUDModel model)

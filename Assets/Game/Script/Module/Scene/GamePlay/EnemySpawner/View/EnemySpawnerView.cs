@@ -8,8 +8,6 @@ namespace Roguelike.Module.EnemySpawner
 {
     public class EnemySpawnerView : ObjectView<IEnemySpawnerModel>
     {
-        [SerializeField]
-        public List<EnemySpawnerScriptableObject> Enemy;
 
         private UnityAction _onTimer;
 

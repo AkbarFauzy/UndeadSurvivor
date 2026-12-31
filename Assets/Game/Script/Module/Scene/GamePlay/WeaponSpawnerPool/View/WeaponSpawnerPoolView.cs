@@ -25,7 +25,7 @@ namespace Roguelike.Module.Weapon {
                 return;
 
             timeSinceLastObject += Time.deltaTime;
-            if (timeSinceLastObject > spawnInterval)
+            if (timeSinceLastObject > spawnInterval / _model.SpawnSpeed)
             {
                 timeSinceLastObject = 0;
                 _onSpawnObject?.Invoke();

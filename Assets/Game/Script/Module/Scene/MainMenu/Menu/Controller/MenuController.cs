@@ -1,7 +1,5 @@
 using UnityEngine;
 using Agate.MVC.Base;
-using Roguelike.Boot;
-using Roguelike.Utility;
 using Roguelike.Message;
 
 
@@ -17,7 +15,7 @@ namespace Roguelike.Module.Menu
 
         private void OnPlay()
         {
-            SceneLoader.Instance.LoadScene(GameScene.GamePlay);
+            Publish<ShowMapSelectMessage>(new ShowMapSelectMessage());
         }
 
         private void OnShowSetting()

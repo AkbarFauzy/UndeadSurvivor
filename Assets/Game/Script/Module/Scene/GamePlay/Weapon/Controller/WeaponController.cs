@@ -2,6 +2,7 @@ using UnityEngine;
 using Agate.MVC.Base;
 using Roguelike.Module.Enemy;
 using Roguelike.Module.Bullet;
+using Roguelike.Module.Stats;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon 
@@ -11,7 +12,11 @@ namespace Roguelike.Module.Weapon
         private GundBitsController _gundBitsController;
         private BulletPoolController _bulletPoolController;
         private WeaponSpawnerPoolController _spawnerPoolController;
+        private StatsController _stats;
         private Animator _anim;
+        // Scaled for area bonuses. The weapon's own scale is used by its animations.
+        private Transform _areaRoot;
+        private Vector3 _areaBaseScale;
 
         public void Init(WeaponModel model, WeaponView view) {
             SetView(view);
@@ -27,7 +32,9 @@ namespace Roguelike.Module.Weapon
 
             switch (_model.WeaponType) {
                 case WeaponType.FollowPlayer:
-                    _view.transform.parent = _model.Player.transform;
+                    _areaRoot = new GameObject(_view.name + "Area").transform;
+                    _areaRoot.SetParent(_model.Player, false);
+                    _view.transform.parent = _areaRoot;
                     _view.transform.position = new Vector3(0, 0, 0);
                     break;
                 case WeaponType.Spawner:
@@ -42,6 +49,9 @@ namespace Roguelike.Module.Weapon
                 default:
                     break;
             }
+
+            if (_areaRoot == null) _areaRoot = _view.transform;
+            _areaBaseScale = _areaRoot.localScale;
 
             switch (_model.WeaponName) {
                 case WeaponName.DefaultWeapon:
@@ -72,7 +82,7 @@ namespace Roguelike.Module.Weapon
         }
 
         public void OnCollideWithEnemy(EnemyView enemy) {
-            enemy.OnTakeDamage?.Invoke(_model.Damage);
+            enemy.OnTakeDamage?.Invoke(_stats.RollDamage(_model.Damage));
         }
 
         public void Activate() {
@@ -106,6 +116,44 @@ namespace Roguelike.Module.Weapon
             {
                 _anim.SetInteger("Lvl", _model.WeaponLevel);
             }
+            ApplyStats();
+        }
+
+        public void ApplyStats()
+        {
+            float speed = _stats.Get(StatType.AttackSpeed, 1f);
+            switch (_model.WeaponName)
+            {
+                case WeaponName.DefaultWeapon:
+                    // Area bonuses do not change bullets.
+                    _bulletPoolController.ApplyStats();
+                    return;
+                case WeaponName.LandMine:
+                    _spawnerPoolController.SetSpawnSpeed(speed);
+                    break;
+                case WeaponName.GundBits:
+                    // Each drone reads the attack speed itself.
+                    break;
+                default:
+                    _anim.speed = speed;
+                    break;
+            }
+            ApplyArea(_stats.Get(StatType.Area, 1f));
+        }
+
+        private void ApplyArea(float area)
+        {
+            if (_model.WeaponType == WeaponType.FollowPlayer)
+            {
+                _areaRoot.localScale = _areaBaseScale * area;
+                return;
+            }
+
+            // Mines and drones are spread over the field: resize them where they are.
+            Vector3[] positions = new Vector3[_areaRoot.childCount];
+            for (int i = 0; i < positions.Length; i++) positions[i] = _areaRoot.GetChild(i).position;
+            _areaRoot.localScale = _areaBaseScale * area;
+            for (int i = 0; i < positions.Length; i++) _areaRoot.GetChild(i).position = positions[i];
         }
 
         public void SetTrigger()

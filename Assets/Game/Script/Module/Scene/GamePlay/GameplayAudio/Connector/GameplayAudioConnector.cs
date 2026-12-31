@@ -15,6 +15,7 @@ namespace Roguelike.Module.GameplayAudio {
             Subscribe<GamePlayStartMessage>(_audio.OnPlay);
             Subscribe<PlayerLevelUpMessage>(_audio.OnPlayerLevelUp);
             Subscribe<GameOverMessage>(_audio.OnGameOver);
+            Subscribe<GameWonMessage>(_audio.OnGameWon);
         }
 
         protected override void Disconnect()
@@ -24,6 +25,7 @@ namespace Roguelike.Module.GameplayAudio {
             Unsubscribe<GamePlayStartMessage>(_audio.OnPlay);
             Unsubscribe<PlayerLevelUpMessage>(_audio.OnPlayerLevelUp);
             Unsubscribe<GameOverMessage>(_audio.OnGameOver);
+            Unsubscribe<GameWonMessage>(_audio.OnGameWon);
         }
 
     }

@@ -2,11 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Stats;
 
 namespace Roguelike.Module.Weapon {
     public class BitController : ObjectController<BitController, BitModel, IBitModel, BitView>
     {
         private Animator _anim;
+        private StatsController _stats;
+        private float Speed => _stats.Get(StatType.AttackSpeed, 1f);
 
         public void Init(BitModel model, BitView view)
         {
@@ -32,13 +35,13 @@ namespace Roguelike.Module.Weapon {
 
         private void MoveTowardsTarget()
         {
-            _view.transform.position = Vector2.MoveTowards(_view.transform.position, _model.TargetPosition, 20f * Time.deltaTime);
+            _view.transform.position = Vector2.MoveTowards(_view.transform.position, _model.TargetPosition, 20f * Speed * Time.deltaTime);
         }
 
         void RotateTowardsTarget()
         {
             Quaternion targetRotationQuat = Quaternion.Euler(new Vector3(0, 0, _model.TargetRotation));
-            _view.transform.rotation = Quaternion.RotateTowards(_view.transform.rotation, targetRotationQuat, 100f * Time.deltaTime);
+            _view.transform.rotation = Quaternion.RotateTowards(_view.transform.rotation, targetRotationQuat, 100f * Speed * Time.deltaTime);
         }
 
         public void OnEnable() {
@@ -55,8 +58,9 @@ namespace Roguelike.Module.Weapon {
                     RotateTowardsTarget();
                     yield return null;
                 }
+                _anim.speed = Speed;
                 _anim.SetTrigger("Trigger");
-                yield return new WaitForSeconds(_anim.GetCurrentAnimatorStateInfo(0).length);
+                yield return new WaitForSeconds(_anim.GetCurrentAnimatorStateInfo(0).length / Speed);
             }
 
             yield return null;

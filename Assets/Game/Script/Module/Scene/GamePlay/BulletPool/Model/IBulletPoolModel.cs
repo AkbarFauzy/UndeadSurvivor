@@ -9,6 +9,7 @@ namespace Roguelike.Module.Bullet
     public interface IBulletPoolModel : IBaseModel
     {
         public float BulletDamage { get;}
+        public float FireInterval { get; }
         public int PoolSize { get; }
         public Transform SpawnPoint { get;}
         public Vector3 DespawnPosition { get; }

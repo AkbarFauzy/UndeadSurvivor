@@ -8,6 +8,10 @@ using Roguelike.Module.Player;
 using Roguelike.Module.Exp;
 using Roguelike.Module.HUD;
 using Roguelike.Module.ObstacleSpawner;
+using Roguelike.Module.Map;
+using Roguelike.Module.PassiveTree;
+using Roguelike.Module.Run;
+using Roguelike.Module.Stats;
 using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.GameplayCamera;
 using Roguelike.Module.GameplayAudio;
@@ -28,6 +32,9 @@ namespace Roguelike.Scene.Gameplay
         private GameplayAudioController _audio;
         private WeaponManagerController _weaponManager;
         private ObstacleSpawnerController _obstacleSpawner;
+        private PassiveTreeController _passiveTree;
+        private MapController _map;
+        private RunController _run;
 
         public override string SceneName { get { return GameScene.GamePlay; } }
 
@@ -41,6 +48,8 @@ namespace Roguelike.Scene.Gameplay
                new HUDConnector(),
                new WeaponManagerConnector(),
                new GameplayAudioConnector(),
+               new PassiveTreeConnector(),
+               new RunConnector(),
             };
         }
 
@@ -48,6 +57,7 @@ namespace Roguelike.Scene.Gameplay
         {
             return new IController[] {
                new InputController(),
+               new StatsController(),
                new PlayerController(),
                new ObstacleSpawnerController(),
                new EnemySpawnerController(),
@@ -57,6 +67,9 @@ namespace Roguelike.Scene.Gameplay
                new CameraController(),
                new GameplayAudioController(),
                new WeaponManagerController(),
+               new PassiveTreeController(),
+               new MapController(),
+               new RunController(),
             };
         }
 
@@ -71,6 +84,9 @@ namespace Roguelike.Scene.Gameplay
             _hud.SetView(_view.HUDView);
             _camera.SetView(_view.CameraView);
             _weaponManager.SetView(_view.WeaponManagerView);
+            _passiveTree.SetView(_view.PassiveTreeView);
+            _map.SetView(_view.MapView);
+            _run.SetView(_view.RunView);
             yield return null;
         }
 

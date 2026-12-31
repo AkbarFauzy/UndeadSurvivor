@@ -10,6 +10,8 @@ namespace Roguelike.Module.Bullet
     {
         public float BulletDamage { get; private set; }
         public int PoolSize { get; private set; } = 15;
+        public float FireInterval { get; private set; } = 1f;
+        public int ExtraBullets { get; private set; }
         public GameObject BulletPrefab { get; private set; }
         public Transform SpawnPoint { get; private set; } = GameObject.FindGameObjectWithTag("Player").transform;
         public Vector3 DespawnPosition { get; private set; } = new Vector3(25f, 25f, 25f);
@@ -18,6 +20,18 @@ namespace Roguelike.Module.Bullet
         public void SetBulletDamage(float damage)
         {
             BulletDamage = damage;
+            SetDataAsDirty();
+        }
+
+        public void SetFireInterval(float interval)
+        {
+            FireInterval = interval;
+            SetDataAsDirty();
+        }
+
+        public void SetExtraBullets(int count)
+        {
+            ExtraBullets = count;
             SetDataAsDirty();
         }
 
