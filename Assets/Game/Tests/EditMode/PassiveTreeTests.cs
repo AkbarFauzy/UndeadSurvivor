@@ -73,8 +73,8 @@ namespace Roguelike.Tests
         public void Tree_OnlyTakesConnectedNodesAndSpendsPoints()
         {
             var start = new PassiveNode { Id = "start", Type = PassiveNodeType.Start };
-            var near = new PassiveNode { Id = "near", Links = new List<string> { "start" } };
-            var far = new PassiveNode { Id = "far", Links = new List<string> { "near" } };
+            var near = new PassiveNode { Id = "near", Type = PassiveNodeType.Small, Links = new List<string> { "start" } };
+            var far = new PassiveNode { Id = "far", Type = PassiveNodeType.Small, Links = new List<string> { "near" } };
             var tree = new PassiveTreeModel();
             tree.SetNodes(new[] { start, near, far });
 
@@ -97,7 +97,7 @@ namespace Roguelike.Tests
             var ids = nodes.Select(node => node.Id).ToList();
 
             CollectionAssert.AllItemsAreUnique(ids);
-            CollectionAssert.IsSubsetOf(nodes.SelectMany(node => node.Links), ids);
+            CollectionAssert.IsSubsetOf(nodes.SelectMany(node => node.Links).Distinct(), ids);
             Assert.AreEqual(1, nodes.Count(node => node.Type == PassiveNodeType.Start));
 
             var tree = new PassiveTreeModel();
