@@ -7,7 +7,6 @@ using Roguelike.Module.Obstacle;
 namespace Roguelike.Module.ObstacleSpawner {
     public class ObstacleSpawnerView : BaseView
     {
-        public List<ObstacleScriptableObject> Obstacles;
     }
 
 }

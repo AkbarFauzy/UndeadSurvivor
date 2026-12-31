@@ -13,6 +13,8 @@ namespace Roguelike.Module.Player
             Subscribe<MovePlayerMessage>(_player.OnMovePlayer);
             Subscribe<PlayerTakeDamageMessage>(_player.PlayerTakeDamage);
             Subscribe<PlayerRestoreHealthMessage>(_player.PlayerRestoreHealth);
+            Subscribe<StatsChangedMessage>(_player.OnStatsChanged);
+            Subscribe<EnemyDefeatedMessage>(_player.OnEnemyDefeated);
         }
 
         protected override void Disconnect()
@@ -21,6 +23,8 @@ namespace Roguelike.Module.Player
             Unsubscribe<MovePlayerMessage>(_player.OnMovePlayer);
             Unsubscribe<PlayerTakeDamageMessage>(_player.PlayerTakeDamage);
             Unsubscribe<PlayerRestoreHealthMessage>(_player.PlayerRestoreHealth);
+            Unsubscribe<StatsChangedMessage>(_player.OnStatsChanged);
+            Unsubscribe<EnemyDefeatedMessage>(_player.OnEnemyDefeated);
         }
     }
 }

@@ -4,12 +4,14 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Agate.MVC.Base;
 using Roguelike.Module.Enemy;
+using Roguelike.Module.Stats;
 
 namespace Roguelike.Module.Bullet 
 {
     public class BulletController : ObjectController<BulletController, BulletView>
     {
         private BulletPoolController _bulletPool;
+        private StatsController _stats;
 
         public void Init(BulletView view, BulletPoolController pool) {
             _bulletPool = pool;
@@ -40,7 +42,7 @@ namespace Roguelike.Module.Bullet
             // Already spent on another enemy in this physics step.
             if (!_view.gameObject.activeSelf) return;
 
-            enemy.OnTakeDamage?.Invoke(_bulletPool.Model.BulletDamage);
+            enemy.OnTakeDamage?.Invoke(_stats.RollDamage(_bulletPool.Model.BulletDamage));
             OnDespawnBullet();
         }
 

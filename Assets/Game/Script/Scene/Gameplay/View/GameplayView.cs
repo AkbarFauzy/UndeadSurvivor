@@ -5,6 +5,9 @@ using Roguelike.Module.Bullet;
 using Roguelike.Module.Exp;
 using Roguelike.Module.HUD;
 using Roguelike.Module.ObstacleSpawner;
+using Roguelike.Module.Map;
+using Roguelike.Module.PassiveTree;
+using Roguelike.Module.Run;
 using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.GameplayCamera;
 using Roguelike.Module.GameplayAudio;
@@ -31,6 +34,12 @@ namespace Roguelike.Scene.Gameplay {
         public WeaponManagerView WeaponManagerView;
         [SerializeField]
         public ObstacleSpawnerView ObstacleSpawnerView;
+        [SerializeField]
+        public PassiveTreeView PassiveTreeView;
+        [SerializeField]
+        public MapView MapView;
+        [SerializeField]
+        public RunView RunView;
 
     }
 }

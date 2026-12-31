@@ -2,13 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.MapProgress;
 using Roguelike.Module.Obstacle;
 
 namespace Roguelike.Module.ObstacleSpawner {
     public class ObstacleSpawnerController : ObjectController<ObstacleSpawnerController, ObstacleSpawnerView>
     {
+        private MapProgressController _mapProgress;
+
         private void Init() { 
-            foreach(var obstacle in _view.Obstacles)
+            foreach(var obstacle in _mapProgress.Model.Selected.Obstacles)
             {
                 GameObject obstacleObject = Object.Instantiate(obstacle.ObstaclePrefab, _view.transform);
                 ObstacleView obstacleView = obstacleObject.GetComponent<ObstacleView>();
