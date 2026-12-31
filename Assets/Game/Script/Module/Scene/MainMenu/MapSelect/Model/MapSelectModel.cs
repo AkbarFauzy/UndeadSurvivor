@@ -9,11 +9,26 @@ namespace Roguelike.Module.MapSelect
         public IReadOnlyList<MapScriptableObject> Maps { get; private set; } = new List<MapScriptableObject>();
         public int UnlockedCount { get; private set; }
         public bool IsOpen { get; private set; }
+        // The second page, where modifiers are added to the chosen map.
+        public bool IsSetupOpen { get; private set; }
+        public IMapProgressModel Progress { get; private set; }
 
-        public void SetMaps(IReadOnlyList<MapScriptableObject> maps, int unlockedCount)
+        public void SetProgress(IMapProgressModel progress)
         {
-            Maps = maps;
-            UnlockedCount = unlockedCount;
+            Progress = progress;
+            Maps = progress.Maps;
+            UnlockedCount = progress.UnlockedCount;
+            SetDataAsDirty();
+        }
+
+        public void SetIsSetupOpen(bool isOpen)
+        {
+            IsSetupOpen = isOpen;
+            SetDataAsDirty();
+        }
+
+        public void OnModifiersChanged()
+        {
             SetDataAsDirty();
         }
 

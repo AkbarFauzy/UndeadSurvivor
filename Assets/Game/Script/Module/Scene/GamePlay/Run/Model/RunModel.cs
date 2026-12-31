@@ -9,11 +9,13 @@ namespace Roguelike.Module.Run
         public bool HasNextMap { get; private set; }
         public int Kills { get; private set; }
         public int ItemsFound { get; private set; }
+        public float ItemBonus { get; private set; }
         public int Level { get; private set; }
         public float Time { get; private set; }
 
-        public void SetMap(string name, bool hasNextMap)
+        public void SetMap(string name, bool hasNextMap, float itemBonus)
         {
+            ItemBonus = itemBonus;
             MapName = name;
             HasNextMap = hasNextMap;
             SetDataAsDirty();

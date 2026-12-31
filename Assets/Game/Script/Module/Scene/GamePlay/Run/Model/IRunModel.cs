@@ -9,6 +9,7 @@ namespace Roguelike.Module.Run
         public bool HasNextMap { get; }
         public int Kills { get; }
         public int ItemsFound { get; }
+        public float ItemBonus { get; }
         public int Level { get; }
         public float Time { get; }
     }

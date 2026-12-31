@@ -29,10 +29,13 @@ namespace Roguelike.Module.EnemySpawner {
         private void InitPoolObject()
         {
             MapScriptableObject map = _mapProgress.Model.Selected;
+            MapEffects effects = _mapProgress.Model.Effects;
             foreach (var mapEnemy in map.Enemies) {
                 EnemySpawnerScriptableObject _enemy = mapEnemy.Enemy;
                 List<GameObject> EnemyInWaiting = new List<GameObject>();
-                for (int i = 0; i < _enemy.PoolSize; i++)
+                float count = _enemy.IsRespawn ? effects.EnemyCount : 1f;
+                int poolSize = Mathf.CeilToInt(_enemy.PoolSize * count);
+                for (int i = 0; i < poolSize; i++)
                 {
                     GameObject enemyPrefab = _enemy.EnemyPrefab;
                     EnemyModel enemyModel = new EnemyModel();
@@ -40,16 +43,16 @@ namespace Roguelike.Module.EnemySpawner {
                     EnemyView enemyView = enemy.GetComponent<EnemyView>();
                     EnemyController enemyController = new EnemyController();
                     InjectDependencies(enemyController);
-                    enemyModel.Init(_enemy, map);
+                    enemyModel.Init(_enemy, map, effects);
                     enemyController.Init(enemyModel, enemyView, this);
                     EnemyInWaiting.Add(enemy);
                     enemy.SetActive(false);
                     if (mapEnemy.IsFinalBoss) _finalBoss = enemy;
                 }
-                _view.StartCoroutine(SpawnEnemies(EnemyInWaiting, _enemy, mapEnemy.SpawnAt));
+                _view.StartCoroutine(SpawnEnemies(EnemyInWaiting, _enemy, mapEnemy.SpawnAt, count));
             }
         }
-        private IEnumerator SpawnEnemies(List<GameObject> enemies, EnemySpawnerScriptableObject stat, float spawnAt) {
+        private IEnumerator SpawnEnemies(List<GameObject> enemies, EnemySpawnerScriptableObject stat, float spawnAt, float count) {
             yield return new WaitForSeconds(spawnAt);
 
             if (stat.IsRespawn)
@@ -59,11 +62,11 @@ namespace Roguelike.Module.EnemySpawner {
                 {
                     // Dead enemies are inactive, so they are reused here once the target allows it.
                     int alive = enemies.FindAll(enemy => enemy.activeSelf).Count;
-                    if (alive < stat.GetTargetAlive(Time.time - firstSpawnTime))
+                    if (alive < stat.GetTargetAlive(Time.time - firstSpawnTime) * count)
                     {
                         SpawnEnemy(enemies.Find(enemy => !enemy.activeSelf));
                     }
-                    yield return new WaitForSeconds(stat.SpawnInterval);
+                    yield return new WaitForSeconds(stat.SpawnInterval / count);
                 }
             }
 

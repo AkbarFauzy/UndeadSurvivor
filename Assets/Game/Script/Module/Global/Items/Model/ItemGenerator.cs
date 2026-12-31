@@ -6,9 +6,10 @@ namespace Roguelike.Module.Items
 {
     public static class ItemGenerator
     {
-        public static ItemRarity RollRarity(ItemListScriptableObject list, bool isBoss)
+        public static ItemRarity RollRarity(ItemListScriptableObject list, bool isBoss, float multiplier = 1f)
         {
-            float roll = Random.value * 100f;
+            // A multiplier of 1.5 makes magic and rare items 50% more likely.
+            float roll = Random.value * 100f / multiplier;
             if (isBoss) return roll < list.BossRareChance ? ItemRarity.Rare : ItemRarity.Magic;
             if (roll < list.RareChance) return ItemRarity.Rare;
             return roll < list.RareChance + list.MagicChance ? ItemRarity.Magic : ItemRarity.Normal;

@@ -14,8 +14,8 @@ namespace Roguelike.Module.MapSelect
         public override void SetView(MapSelectView view)
         {
             // The view makes one card per map as soon as it gets the model.
-            _model.SetMaps(_mapProgress.Model.Maps, _mapProgress.Model.UnlockedCount);
-            view.SetCallbacks(OnChooseMap, OnClose);
+            _model.SetProgress(_mapProgress.Model);
+            view.SetCallbacks(OnChooseMap, OnClose, OnToggleModifier, OnStart, OnCloseSetup);
             base.SetView(view);
         }
 
@@ -31,8 +31,26 @@ namespace Roguelike.Module.MapSelect
 
         private void OnChooseMap(int index)
         {
+            if (_mapProgress.Select(index)) _model.SetIsSetupOpen(true);
+        }
+
+        private void OnToggleModifier(int index)
+        {
+            if (_isLeaving) return;
+
+            _mapProgress.ToggleModifier(index);
+            _model.OnModifiersChanged();
+        }
+
+        private void OnCloseSetup()
+        {
+            if (!_isLeaving) _model.SetIsSetupOpen(false);
+        }
+
+        private void OnStart()
+        {
             // The scene takes a moment to change; a second tap must not load it twice.
-            if (_isLeaving || !_mapProgress.Select(index)) return;
+            if (_isLeaving) return;
 
             _isLeaving = true;
             SceneLoader.Instance.LoadScene(GameScene.GamePlay);

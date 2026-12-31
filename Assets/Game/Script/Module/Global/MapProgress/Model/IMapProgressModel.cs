@@ -10,5 +10,8 @@ namespace Roguelike.Module.MapProgress
         public int SelectedIndex { get; }
         public MapScriptableObject Selected { get; }
         public bool HasNext { get; }
+        public IReadOnlyList<MapModifier> Modifiers { get; }
+        public MapEffects Effects { get; }
+        public bool IsModifierChosen(int index);
     }
 }
