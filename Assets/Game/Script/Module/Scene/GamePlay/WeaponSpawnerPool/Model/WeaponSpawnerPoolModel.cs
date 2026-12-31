@@ -32,6 +32,8 @@ namespace Roguelike.Module.Weapon {
 
         public void EnqueueBullet(GameObject bullet)
         {
+            if (ObjectPool.Contains(bullet)) return;
+
             ObjectPool.Add(bullet);
             ObjectOnFieldCount -= 1;
             SetDataAsDirty();
@@ -39,6 +41,8 @@ namespace Roguelike.Module.Weapon {
 
         public GameObject DequeueBullet()
         {
+            if (ObjectPool.Count == 0) return null;
+
             GameObject bullet = ObjectPool[0];
             ObjectPool.RemoveAt(0);
             ObjectOnFieldCount += 1;

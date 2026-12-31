@@ -46,6 +46,8 @@ namespace Roguelike.Module.Exp
             {
                 GameObject expOrb = _model.GetExpOrbInFront();
 
+                // The oldest orb may still be on the field; switch it off so it starts fresh.
+                expOrb.SetActive(false);
                 expOrb.transform.position = enemyPosition;
                 expOrb.SetActive(true);
 

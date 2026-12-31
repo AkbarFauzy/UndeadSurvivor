@@ -1,0 +1,10 @@
+{
+    "name": "Roguelike",
+    "references": [
+        "Agate.MVC",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ],
+    "autoReferenced": true
+}

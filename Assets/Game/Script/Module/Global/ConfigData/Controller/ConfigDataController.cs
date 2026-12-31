@@ -31,8 +31,8 @@ namespace Roguelike.Module.ConfigData
 
         private void Load()
         {
-            int bgmValue = PlayerPrefs.GetInt("IsBgmOn");
-            int sfxValue = PlayerPrefs.GetInt("IsSfxOn");
+            int bgmValue = PlayerPrefs.GetInt("IsBgmOn", 1);
+            int sfxValue = PlayerPrefs.GetInt("IsSfxOn", 1);
             bool isBgmOn = bgmValue == 1;
             bool isSfxOn = sfxValue == 1;
             _model.SetBgm(isBgmOn);

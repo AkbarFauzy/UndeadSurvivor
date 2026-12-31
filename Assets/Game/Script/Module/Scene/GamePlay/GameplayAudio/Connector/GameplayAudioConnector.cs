@@ -10,6 +10,7 @@ namespace Roguelike.Module.GameplayAudio {
         private GameplayAudioController _audio;
         protected override void Connect()
         {
+            Subscribe<UpdateBgmConfigMessage>(_audio.OnUpdateBgmConfig);
             Subscribe<UpdateSfxConfigMessage>(_audio.OnUpdateSfxConfig);
             Subscribe<GamePlayStartMessage>(_audio.OnPlay);
             Subscribe<PlayerLevelUpMessage>(_audio.OnPlayerLevelUp);
@@ -18,6 +19,7 @@ namespace Roguelike.Module.GameplayAudio {
 
         protected override void Disconnect()
         {
+            Unsubscribe<UpdateBgmConfigMessage>(_audio.OnUpdateBgmConfig);
             Unsubscribe<UpdateSfxConfigMessage>(_audio.OnUpdateSfxConfig);
             Unsubscribe<GamePlayStartMessage>(_audio.OnPlay);
             Unsubscribe<PlayerLevelUpMessage>(_audio.OnPlayerLevelUp);

@@ -51,7 +51,8 @@ namespace Roguelike.Module.Weapon {
             timeSinceLastSpawn = 0f;
         }
 
-        private void OnDisable()
+        // Called by the animation event at the end of the explosion.
+        public void OnDespawn()
         {
             _onDespawnLandmine?.Invoke();
         }

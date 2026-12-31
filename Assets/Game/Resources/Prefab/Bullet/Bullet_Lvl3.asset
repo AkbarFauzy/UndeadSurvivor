@@ -15,6 +15,6 @@ MonoBehaviour:
   Icon: {fileID: -762074860, guid: d71a3dc7aa20fad4f9a99fc76a9254ba, type: 3}
   WeaponDescription: Increase fire rate and damage for the main weapon.
   NumberOfInstance: 12
-  Damage: 3
+  Damage: 5
   Multiplier: 1
   WeaponSize: 1

@@ -11,12 +11,14 @@ namespace Roguelike.Module.Exp
         private UnityAction<Transform> _onMagnetRange;
         private UnityAction _onAttrackPlayer;
         private UnityAction _onPickupByPlayer;
+        private UnityAction _onSpawn;
 
-        public void SetCallbacks(UnityAction<Transform> onMagnetRange, UnityAction onAttrackPlayer, UnityAction onPickupByPlayer)
+        public void SetCallbacks(UnityAction<Transform> onMagnetRange, UnityAction onAttrackPlayer, UnityAction onPickupByPlayer, UnityAction onSpawn)
         {
             _onMagnetRange = onMagnetRange;
             _onAttrackPlayer = onAttrackPlayer;
             _onPickupByPlayer = onPickupByPlayer;
+            _onSpawn = onSpawn;
         }
 
         protected override void InitRenderModel(IExpOrbModel model)
@@ -27,6 +29,11 @@ namespace Roguelike.Module.Exp
         protected override void UpdateRenderModel(IExpOrbModel model)
         {
         
+        }
+
+        private void OnEnable()
+        {
+            _onSpawn?.Invoke();
         }
 
         private void Update()

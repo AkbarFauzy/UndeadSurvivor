@@ -9,6 +9,8 @@ namespace Roguelike.Module.Weapon
     public class WeaponController : ObjectController<WeaponController, WeaponModel, IWeaponModel, WeaponView>
     {
         private GundBitsController _gundBitsController;
+        private BulletPoolController _bulletPoolController;
+        private WeaponSpawnerPoolController _spawnerPoolController;
         private Animator _anim;
 
         public void Init(WeaponModel model, WeaponView view) {
@@ -31,9 +33,9 @@ namespace Roguelike.Module.Weapon
                 case WeaponType.Spawner:
                     WeaponSpawnerPoolView pool = _view.GetComponent<WeaponSpawnerPoolView>();
                     WeaponSpawnerPoolModel poolModel = new WeaponSpawnerPoolModel();
-                    WeaponSpawnerPoolController poolController = new WeaponSpawnerPoolController();
-                    InjectDependencies(poolController);
-                    poolController.Init(poolModel, pool, this);
+                    _spawnerPoolController = new WeaponSpawnerPoolController();
+                    InjectDependencies(_spawnerPoolController);
+                    _spawnerPoolController.Init(poolModel, pool, this);
                     _view.transform.position = new Vector3(0, 0, 0);
                     _view.gameObject.SetActive(false);
                     break;
@@ -45,9 +47,9 @@ namespace Roguelike.Module.Weapon
                 case WeaponName.DefaultWeapon:
                     BulletPoolView bulletPoolView = _view.GetComponent<BulletPoolView>();
                     BulletPoolModel bulletPoolModel = new BulletPoolModel();
-                    BulletPoolController bulletPoolController = new BulletPoolController();
-                    InjectDependencies(bulletPoolController);
-                    bulletPoolController.Init(bulletPoolModel, bulletPoolView, this);
+                    _bulletPoolController = new BulletPoolController();
+                    InjectDependencies(_bulletPoolController);
+                    _bulletPoolController.Init(bulletPoolModel, bulletPoolView, this);
                     break;
                 case WeaponName.GundBits:
                     GundBitsView bits = _view.GetComponent<GundBitsView>();
@@ -116,11 +118,13 @@ namespace Roguelike.Module.Weapon
             switch (_model.WeaponName)
             {
                 case WeaponName.DefaultWeapon:
+                    _bulletPoolController.OnWeaponLevelUp();
                     break;
                 case WeaponName.GundBits:
                     _gundBitsController.ActivateBit(_model.CurrentStat.NumberOfInstance); 
                     break;
                 case WeaponName.LandMine:
+                    _spawnerPoolController.OnWeaponLevelUp();
                     break;
                 default:
                     _anim.SetInteger("Lvl", _model.WeaponLevel);

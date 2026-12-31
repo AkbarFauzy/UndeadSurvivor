@@ -8,6 +8,8 @@ namespace Roguelike.Module.Exp{
     {
         public Transform Player { get; private set; }
         public int Experience { get; private set; } = 1;
+        // Faster than the player (5), so a running player is still caught.
+        public float Speed { get; private set; } = 8f;
 
         public void SetPlayer(Transform player) {
             Player = player;

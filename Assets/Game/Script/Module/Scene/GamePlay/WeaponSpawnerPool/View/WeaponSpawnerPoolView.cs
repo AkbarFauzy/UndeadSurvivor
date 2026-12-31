@@ -12,7 +12,6 @@ namespace Roguelike.Module.Weapon {
 
         private UnityAction _onSpawnObject;
         [SerializeField] private float spawnInterval;
-        [SerializeField] private int numberOfObjectOnField;
         private float timeSinceLastObject = 0f;
 
         public void SetCallbacks(UnityAction onSpawnBullet)
@@ -22,8 +21,7 @@ namespace Roguelike.Module.Weapon {
 
         private void Update()
         {
-            Debug.Log(_model.ObjectOnFieldCount);
-            if (_model.ObjectOnFieldCount >= numberOfObjectOnField)
+            if (_model.ObjectOnFieldCount >= _model.PoolSize)
                 return;
 
             timeSinceLastObject += Time.deltaTime;

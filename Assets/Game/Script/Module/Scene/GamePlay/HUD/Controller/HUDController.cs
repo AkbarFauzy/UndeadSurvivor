@@ -12,6 +12,13 @@ namespace Roguelike.Module.HUD
 {
     public class HUDController : ObjectController<HUDController, HUDModel, IHUDModel, HUDView>
     {
+        public override IEnumerator Terminate()
+        {
+            yield return base.Terminate();
+            // Game Over stops time; do not carry that into the next scene.
+            Time.timeScale = 1;
+        }
+
         public override void SetView(HUDView view)
         {
             base.SetView(view);
@@ -40,6 +47,12 @@ namespace Roguelike.Module.HUD
             _model.SetLevel(message.Level);
             if (message.Level < 15)
             {
+                // Another level-up while the cards are open waits for its own turn.
+                if (_view.powerUpPanel.activeSelf)
+                {
+                    _model.SetPendingPowerUps(_model.PendingPowerUps + 1);
+                    return;
+                }
                 Publish<ShowPowerUpOptionsMessage>(new ShowPowerUpOptionsMessage());
             }
             else {
@@ -47,26 +60,40 @@ namespace Roguelike.Module.HUD
             }
         }
 
-        public void OnShowPowerUpOptions(ShowPowerUpOptionsMessage message) {
-            if (_view.powerUpPanel.activeInHierarchy) {
-                _view.powerUpPanel.SetActive(false);
-                Time.timeScale = 1;
-            }
-            else {
-                _view.powerUpPanel.SetActive(true);
-                Time.timeScale = 0; 
+        public void OnHidePowerUpOptions(HidePowerUpOptionsMessage message) {
+            _view.powerUpPanel.SetActive(false);
+            Time.timeScale = 1;
+
+            if (_model.PendingPowerUps > 0) {
+                _model.SetPendingPowerUps(_model.PendingPowerUps - 1);
+                Publish<ShowPowerUpOptionsMessage>(new ShowPowerUpOptionsMessage());
             }
         }
 
         public void OnPowerUpSelection(PowerUpSelectionMessage message) {
+            // Every weapon is at max level, so there is nothing to choose.
+            if (message.PowerUpSelection.Length == 0) {
+                Publish<PlayerRestoreHealthMessage>(new PlayerRestoreHealthMessage());
+                return;
+            }
+
             UpdatePowerUpCard(message.PowerUpSelection);
+            _view.powerUpPanel.SetActive(true);
+            Time.timeScale = 0;
         }
 
-        private void UpdatePowerUpCard(WeaponController[] model)
+        private void UpdatePowerUpCard(WeaponController[] weapons)
         {
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < _model.PowerUpCards.Count; i++)
             {
-                _model.PowerUpCards[i].UpdateCard(model[i]);
+                if (i < weapons.Length)
+                {
+                    _model.PowerUpCards[i].UpdateCard(weapons[i]);
+                }
+                else
+                {
+                    _model.PowerUpCards[i].HideCard();
+                }
             }
         }
 
@@ -85,6 +112,7 @@ namespace Roguelike.Module.HUD
         public void OnGameOver(GameOverMessage message)
         {
             Time.timeScale = 0;
+            _view.powerUpPanel.SetActive(false);
             _view._gameOverPanel.SetActive(true);
         }
 

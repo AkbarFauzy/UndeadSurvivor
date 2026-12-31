@@ -28,12 +28,16 @@ namespace Roguelike.Module.Bullet
 
         public void EnqueueBullet(GameObject bullet)
         {
+            if (BulletPool.Contains(bullet)) return;
+
             BulletPool.Add(bullet);
             SetDataAsDirty();
         }
 
         public GameObject DequeueBullet()
         {
+            if (BulletPool.Count == 0) return null;
+
             GameObject bullet = BulletPool[0];
             BulletPool.RemoveAt(0);
             SetDataAsDirty();

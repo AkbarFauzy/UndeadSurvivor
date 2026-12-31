@@ -27,7 +27,7 @@ namespace Roguelike.Module.Bullet
             Vector2 mousePosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             Vector2 firePointPosition = _bulletPool.Model.SpawnPoint.position;
             Vector2 direction = (mousePosition - firePointPosition).normalized;
-            _view.GetComponent<Rigidbody2D>().AddForce(direction * 10f, ForceMode2D.Impulse);
+            _view.GetComponent<Rigidbody2D>().linearVelocity = direction * 10f;
         }
 
         private void OnDespawnBullet() 
@@ -37,6 +37,9 @@ namespace Roguelike.Module.Bullet
 
         private void OnEnemyHit(EnemyView enemy)
         {
+            // Already spent on another enemy in this physics step.
+            if (!_view.gameObject.activeSelf) return;
+
             enemy.OnTakeDamage?.Invoke(_bulletPool.Model.BulletDamage);
             OnDespawnBullet();
         }
