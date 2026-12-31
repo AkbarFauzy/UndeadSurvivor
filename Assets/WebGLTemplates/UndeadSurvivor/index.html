@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #1a1428; overflow: hidden; }
+      canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; image-rendering: pixelated; }
+      div#loading, div#turn, div#error { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 24px; text-align: center; color: #f4ead8; background: #1a1428; font: 20px/1.4 monospace; }
+      div#loading h1 { margin: 0; color: #f2bf4c; font: bold 40px/1 serif; }
+      div#bar { width: min(320px, 70vw); height: 12px; border: 3px solid #f2bf4c; }
+      div#fill { width: 0; height: 100%; background: #c0303c; }
+      div#turn, div#error { display: none; }
+      @media (orientation: portrait) and (pointer: coarse) { div#turn { display: flex; } }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <h1>{{{ PRODUCT_NAME }}}</h1>
+      <div id="bar"><div id="fill"></div></div>
+    </div>
+    <div id="turn">Turn your phone sideways to play.</div>
+    <div id="error"></div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      const canvas = document.querySelector("#unity-canvas");
+      const show = (message) => {
+        const error = document.querySelector("#error");
+        error.textContent = message;
+        error.style.display = "flex";
+      };
+      canvas.addEventListener("contextmenu", (event) => event.preventDefault());
+
+      if (typeof createUnityInstance === "undefined") {
+        show("The game could not be loaded. Please reload the page.");
+      } else {
+        createUnityInstance(canvas, {
+          dataUrl: "Build/{{{ DATA_FILENAME }}}",
+          frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+          codeUrl: "Build/{{{ CODE_FILENAME }}}",
+          streamingAssetsUrl: "StreamingAssets",
+          companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+          productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+          productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+          showBanner: (message, type) => {
+            if (type === "error") show(message);
+            else console.warn(message);
+          },
+        }, (progress) => {
+          document.querySelector("#fill").style.width = 100 * progress + "%";
+        }).then(() => {
+          document.querySelector("#loading").remove();
+          canvas.focus();
+        }).catch((message) => show(String(message)));
+      }
+    </script>
+  </body>
+</html>

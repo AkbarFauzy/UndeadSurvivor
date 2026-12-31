@@ -63,7 +63,8 @@ namespace Roguelike.Module.PassiveTree
 
         protected override void UpdateRenderModel(IPassiveTreeModel model)
         {
-            _openText.text = model.Points > 0 ? $"Passives: {model.Points} [T]" : "Passives [T]";
+            string key = Application.isMobilePlatform ? "" : " [T]";
+            _openText.text = (model.Points > 0 ? $"Passives: {model.Points}" : "Passives") + key;
             _openText.color = model.Points > 0 ? TakenColor : Color.white;
             _panel.SetActive(model.IsOpen);
             if (!model.IsOpen) return;

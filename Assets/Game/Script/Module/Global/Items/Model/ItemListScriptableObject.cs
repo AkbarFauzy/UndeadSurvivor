@@ -14,6 +14,8 @@ namespace Roguelike.Module.Items
         [Range(0f, 100f)] public float BossRareChance;
         [Tooltip("Each map after the first makes random bonuses this much bigger.")]
         public float BonusPercentPerMap;
+        [Tooltip("How much of a map's item bonus also counts for rarity, in percent. The whole bonus counts for the number of items.")]
+        [Range(0f, 100f)] public float MapBonusForRarity = 50f;
         public int StashSize;
         public List<ItemBaseScriptableObject> Bases = new List<ItemBaseScriptableObject>();
         public List<ItemAffix> Affixes = new List<ItemAffix>();
