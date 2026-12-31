@@ -12,13 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3228d9f901449e489d08d16f4ee5292, type: 3}
   m_Name: Lvl3_Laser
   m_EditorClassIdentifier: 
-  Icon: {fileID: -2019370528, guid: 12f085ef03ddc424683dbd4cbb5dd803, type: 3}
+  Icon: {fileID: 790984741, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
   WeaponName: 5
   WeaponType: 0
-  WeaponDescription: The spinning laser attack becomes even more devastating as it
-    gains additional lasers and a wider coverage area. The expanded network of lasers
-    forms an intricate, almost impenetrable barrier around the player. Each laser
-    now deals even greater damage.
+  WeaponDescription: Adds even more lasers, reach and damage.
   NumberOfInstance: 3
   Damage: 3
   Multiplier: 1

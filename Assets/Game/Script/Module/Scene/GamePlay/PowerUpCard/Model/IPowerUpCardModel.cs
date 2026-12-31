@@ -12,6 +12,8 @@ namespace Roguelike.Module.HUD {
         public Sprite Icon { get; }
         public WeaponName Name { get; }
         public string Description { get; }
+        // The level the weapon gets when this card is picked; 1 means it is new.
+        public int NextLevel { get; }
     }
 
 }

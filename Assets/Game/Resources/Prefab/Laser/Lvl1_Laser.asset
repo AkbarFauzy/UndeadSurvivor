@@ -12,12 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3228d9f901449e489d08d16f4ee5292, type: 3}
   m_Name: Lvl1_Laser
   m_EditorClassIdentifier: 
-  Icon: {fileID: -2019370528, guid: 12f085ef03ddc424683dbd4cbb5dd803, type: 3}
+  Icon: {fileID: 790984741, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
   WeaponName: 5
   WeaponType: 0
-  WeaponDescription: A high-intensity laser beam continuously rotates around the
-    player, cutting through anything in its path. The spinning laser deals consistent
-    damage to enemies caught within its range.
+  WeaponDescription: A laser spins around you and burns everything it touches.
   NumberOfInstance: 0
   Damage: 1
   Multiplier: 1

@@ -4,12 +4,16 @@ using UnityEngine;
 using UnityEngine.UI;
 using Agate.MVC.Base;
 using Roguelike.Message;
+using Roguelike.Module.Player;
 using Roguelike.Module.Weapon;
 
 namespace Roguelike.Module.HUD 
 {
     public class HUDController : ObjectController<HUDController, HUDModel, IHUDModel, HUDView>
     {
+        private PlayerController _player;
+        private WeaponManagerController _weaponManager;
+
         public override IEnumerator Terminate()
         {
             yield return base.Terminate();
@@ -96,11 +100,13 @@ namespace Roguelike.Module.HUD
         }
 
         public void OnPlayerGainingExp(PlayerGainingExperience message) {
-            _view._expBar.fillAmount = (float)message.Exp / (float)message.MaxExp;
+            _view.SetExperience((float)message.Exp / (float)message.MaxExp);
         }
 
         private void PlayTimer() {
             _model.AddTime(Time.deltaTime);
+            _model.SetHealth(_player.Model.CurrentHealth, _player.Model.MaxHealth);
+            _model.SetWeapons(_weaponManager.Model.ActiveWeapons.Values);
         }
 
         public void OnGameOver(GameOverMessage message)

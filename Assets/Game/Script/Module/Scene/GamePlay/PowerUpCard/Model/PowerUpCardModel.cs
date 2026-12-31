@@ -17,6 +17,8 @@ namespace Roguelike.Module.HUD
 
         public string Description { get; private set; }
 
+        public int NextLevel { get; private set; }
+
         public void SetWeapon(WeaponController powerUpController) {
             PowerUpController = powerUpController;
             SetDataAsDirty();
@@ -29,6 +31,12 @@ namespace Roguelike.Module.HUD
 
         public void SetName(WeaponName name) {
             Name = name;
+            SetDataAsDirty();
+        }
+
+        public void SetNextLevel(int level)
+        {
+            NextLevel = level;
             SetDataAsDirty();
         }
 
