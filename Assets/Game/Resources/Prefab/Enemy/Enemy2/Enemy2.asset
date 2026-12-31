@@ -13,9 +13,12 @@ MonoBehaviour:
   m_Name: Enemy2
   m_EditorClassIdentifier: 
   EnemyPrefab: {fileID: 6439689521671948213, guid: 43d5263174ae94d4183e45f5e5f8573e, type: 3}
-  Damage: 3
+  Damage: 2
   Exp: 2
   Health: 5
   PoolSize: 20
-  SpawnAt: 30
+  SpawnAt: 45
   IsRespawn: 1
+  StartCount: 2
+  RampDuration: 150
+  SpawnInterval: 1

@@ -468,6 +468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5ce1bbe612e9a64e866cc76fd917780, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Stats: {fileID: 11400000, guid: d68872a74b404314bfe9152a3a998788, type: 2}
   HealthBar: {fileID: 0}
 --- !u!50 &5745086365487700300
 Rigidbody2D:

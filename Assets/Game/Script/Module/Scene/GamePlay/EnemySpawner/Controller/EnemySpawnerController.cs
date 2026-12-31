@@ -37,11 +37,27 @@ namespace Roguelike.Module.EnemySpawner {
                     EnemyInWaiting.Add(enemy);
                     enemy.SetActive(false);
                 }
-                _view.StartCoroutine(WaitToSpawnEnemy(EnemyInWaiting, _enemy.SpawnAt));
+                _view.StartCoroutine(SpawnEnemies(EnemyInWaiting, _enemy));
             }
         }
-        private IEnumerator WaitToSpawnEnemy(List<GameObject> enemies, float timeToWait) {
-            yield return new WaitForSeconds(timeToWait);
+        private IEnumerator SpawnEnemies(List<GameObject> enemies, EnemySpawnerScriptableObject stat) {
+            yield return new WaitForSeconds(stat.SpawnAt);
+
+            if (stat.IsRespawn)
+            {
+                float firstSpawnTime = Time.time;
+                while (true)
+                {
+                    // Dead enemies are inactive, so they are reused here once the target allows it.
+                    int alive = enemies.FindAll(enemy => enemy.activeSelf).Count;
+                    if (alive < stat.GetTargetAlive(Time.time - firstSpawnTime))
+                    {
+                        SpawnEnemy(enemies.Find(enemy => !enemy.activeSelf));
+                    }
+                    yield return new WaitForSeconds(stat.SpawnInterval);
+                }
+            }
+
             foreach (var enemy in enemies) {
                 SpawnEnemy(enemy);
             }
@@ -73,10 +89,6 @@ namespace Roguelike.Module.EnemySpawner {
             GameObject enemy = message.Enemy;
             _model.RemoveEnemy(enemy);
             enemy.SetActive(false);
-            if (message.IsRespawn)
-            {
-                SpawnEnemy(enemy);
-            }
         }
 
         public void OnTimer() {

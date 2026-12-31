@@ -16,7 +16,7 @@ namespace Roguelike.Module.Player
             base.SetView(view);
             view.SetCallbacks(OnTriggerItem);
             rbody = view.gameObject.GetComponent<Rigidbody2D>();
-            _model.SetHealth(10f);
+            _model.SetHealth(view.Stats.MaxHealth);
         }
 
         public void OnMovePlayer(MovePlayerMessage message)
@@ -38,10 +38,17 @@ namespace Roguelike.Module.Player
 
         public void PlayerTakeDamage(PlayerTakeDamageMessage message)
         {
+            if (Time.time < _model.InvulnerableUntil) return;
+
             _model.TakeDamage(message.Damage);
             if (_model.CurrentHealth <= 0) {                                    
                 Publish<GameOverMessage>(new GameOverMessage());
+                return;
             }
+
+            float duration = _view.Stats.InvulnerabilityDuration;
+            _model.SetInvulnerableUntil(Time.time + duration);
+            _view.Flash(duration, _view.Stats.FlashInterval);
         }
 
         public void PlayerRestoreHealth(PlayerRestoreHealthMessage message)

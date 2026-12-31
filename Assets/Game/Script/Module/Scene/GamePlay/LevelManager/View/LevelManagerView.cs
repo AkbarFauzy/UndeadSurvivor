@@ -7,6 +7,8 @@ namespace Roguelike.Module.Exp
 {
     public class LevelManagerView : ObjectView<ILevelManagerModel>
     {
+        public LevelScriptableObject Stats;
+
         protected override void InitRenderModel(ILevelManagerModel model)
         {
 

@@ -45,6 +45,15 @@ namespace Roguelike.Module.Enemy
             }
         }
 
+        private void OnCollisionStay2D(Collision2D collision)
+        {
+            // The player's invulnerability time decides how often this hurts.
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                _onDamagingPlayer?.Invoke();
+            }
+        }
+
         private void OnTriggerEnter2D(Collider2D collision)
         {
             if (collision.CompareTag("Player")) {
