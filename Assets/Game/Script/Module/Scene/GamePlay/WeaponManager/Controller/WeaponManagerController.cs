@@ -35,13 +35,11 @@ namespace Roguelike.Module.Weapon {
         }
 
         public WeaponController[] GenerateRandomWeaponSelection() {
-            int count = 3;
             List<WeaponController> _availableWeapon = new List<WeaponController>(_model.AvailableWeapon);
-            WeaponController[] chosenWeapons = new WeaponController[count];
-            for (int i =0; i<count;i++) {
+            // Fewer than 3 weapons may be left to upgrade; never return empty slots.
+            WeaponController[] chosenWeapons = new WeaponController[Mathf.Min(3, _availableWeapon.Count)];
 
-                if (_availableWeapon.Count == 0) break;
-
+            for (int i = 0; i < chosenWeapons.Length; i++) {
                 int selectedWeaponIndex = Random.Range(0, _availableWeapon.Count);
                 chosenWeapons[i] = _availableWeapon[selectedWeaponIndex];
                 _availableWeapon.RemoveAt(selectedWeaponIndex);

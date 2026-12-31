@@ -9,6 +9,7 @@ namespace Roguelike.Module.Exp
     {
         public Transform Player { get; }
         public int Experience { get; }
+        public float Speed { get; }
 
     }
 }

@@ -13,7 +13,13 @@ namespace Roguelike.Module.GameplayAudio {
         public override IEnumerator Finalize()
         {
             yield return base.Finalize();
+            _model.SetIsBgmMuted(!_configData.Model.IsBgmOn);
             _model.SetIsMuted(!_configData.Model.IsSfxOn);
+        }
+
+        public void OnUpdateBgmConfig(UpdateBgmConfigMessage message)
+        {
+            _model.SetIsBgmMuted(!message.IsBgmOn);
         }
 
         public void OnUpdateSfxConfig(UpdateSfxConfigMessage message)

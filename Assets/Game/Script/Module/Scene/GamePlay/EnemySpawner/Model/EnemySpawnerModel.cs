@@ -19,6 +19,18 @@ namespace Roguelike.Module.EnemySpawner
 
         private List<GameObject> EnemyPool = new List<GameObject>();
 
+        public void SetPlayer(Transform player)
+        {
+            Player = player;
+            SetDataAsDirty();
+        }
+
+        public void SetSpawnPoint(Vector2 spawnPoint)
+        {
+            SpawnPoint = spawnPoint;
+            SetDataAsDirty();
+        }
+
         public void AddEnemy(GameObject enemy)
         {
             EnemyPool.Add(enemy);

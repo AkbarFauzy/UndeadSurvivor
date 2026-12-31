@@ -25,6 +25,11 @@ namespace Roguelike.Module.Bullet
             _view.SetCallbacks(OnSpawnBullet);
         }
 
+        public void OnWeaponLevelUp()
+        {
+            _model.SetBulletDamage(_weaponController.Model.Damage);
+        }
+
         public void InitPoolBullet()
         {
             _model.SetBulletPrefab(_view.BulletPrefab);

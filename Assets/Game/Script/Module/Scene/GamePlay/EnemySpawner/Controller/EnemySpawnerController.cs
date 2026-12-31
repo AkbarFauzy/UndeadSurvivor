@@ -16,6 +16,7 @@ namespace Roguelike.Module.EnemySpawner {
         public override void SetView(EnemySpawnerView view)
         {
             base.SetView(view);
+            _model.SetPlayer(GameObject.FindGameObjectWithTag("Player").transform);
             _view.SetCallbacks(OnTimer);
             InitPoolObject();
         }
@@ -66,19 +67,43 @@ namespace Roguelike.Module.EnemySpawner {
 
         Vector2 GenerateRandomSpawnPosition()
         {
-            float randomX = Random.Range(0, 2) == 0
-                ? Random.Range(_model.MinXSpawnPoint, _model.MaxXSpawnPoint)
-                : Random.Range(-_model.MaxXSpawnPoint, -_model.MinXSpawnPoint);
+            Vector2 offset = Vector2.zero;
+            // The camera stops at the arena edge, so a point 20 units away can still be on screen there.
+            for (int attempt = 0; attempt < 10; attempt++)
+            {
+                offset = GenerateRandomOffset();
+                if (!IsOnScreen(_model.SpawnPoint + offset)) break;
+            }
+            return offset;
+        }
 
-            float randomY = Random.Range(0, 2) == 0
-                ? Random.Range(_model.MinYSpawnPoint, _model.MaxYSpawnPoint)
-                : Random.Range(-_model.MaxYSpawnPoint, -_model.MinYSpawnPoint);
+        // Picks one side of a square ring: one axis is pushed out of view, the other is free.
+        private Vector2 GenerateRandomOffset()
+        {
+            float side = Random.Range(0, 2) == 0 ? 1f : -1f;
+            if (Random.Range(0, 2) == 0)
+            {
+                return new Vector2(
+                    side * Random.Range(_model.MinXSpawnPoint, _model.MaxXSpawnPoint),
+                    Random.Range(-_model.MaxYSpawnPoint, _model.MaxYSpawnPoint));
+            }
+            return new Vector2(
+                Random.Range(-_model.MaxXSpawnPoint, _model.MaxXSpawnPoint),
+                side * Random.Range(_model.MinYSpawnPoint, _model.MaxYSpawnPoint));
+        }
 
-            return new Vector2(randomX, randomY);
+        private bool IsOnScreen(Vector2 position)
+        {
+            Camera camera = Camera.main;
+            if (camera == null) return false;
+
+            Vector3 viewport = camera.WorldToViewportPoint(position);
+            return viewport.x > 0f && viewport.x < 1f && viewport.y > 0f && viewport.y < 1f;
         }
 
         private void SpawnEnemy(GameObject enemy)
         {
+            _model.SetSpawnPoint(_model.Player.position);
             Vector2 spawnPosition = GenerateRandomSpawnPosition();
             enemy.transform.localPosition = _model.SpawnPoint + spawnPosition;
             enemy.SetActive(true);

@@ -27,6 +27,8 @@ namespace Roguelike.Module.Player
 
         public void OnPickupExp(PickupExpOrbMessage message)
         {
+            if (_model.CurrentHealth <= 0) return;
+
             _model.AddExperience(message.Experience);
             while (_model.Experience >= _levelManager.GetXPForLevel(_model.Level)) {
                 _model.SubstractExperience(_levelManager.GetXPForLevel(_model.Level));
@@ -38,6 +40,7 @@ namespace Roguelike.Module.Player
 
         public void PlayerTakeDamage(PlayerTakeDamageMessage message)
         {
+            if (_model.CurrentHealth <= 0) return;
             if (Time.time < _model.InvulnerableUntil) return;
 
             _model.TakeDamage(message.Damage);

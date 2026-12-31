@@ -17,15 +17,21 @@ namespace Roguelike.Module.Exp
         public override void SetView(ExpOrbView view)
         {
             base.SetView(view);
-            view.SetCallbacks(OnMagnetRange, OnAttractPlayer, OnPickupByPlayer);
+            view.SetCallbacks(OnMagnetRange, OnAttractPlayer, OnPickupByPlayer, OnSpawn);
         }
 
         public void OnAttractPlayer()
         {
             if (_model.Player != null)
             {
-                _view.transform.position = Vector2.MoveTowards(_view.transform.position, _model.Player.position, 5f * Time.deltaTime);
+                _view.transform.position = Vector2.MoveTowards(_view.transform.position, _model.Player.position, _model.Speed * Time.deltaTime);
             }
+        }
+
+        // Orbs are reused, so forget the player from the last pickup.
+        private void OnSpawn()
+        {
+            _model.SetPlayer(null);
         }
 
         private void OnMagnetRange(Transform playerTransform)

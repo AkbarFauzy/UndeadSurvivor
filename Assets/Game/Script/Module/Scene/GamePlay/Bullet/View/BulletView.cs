@@ -31,12 +31,6 @@ namespace Roguelike.Module.Bullet
             }
         }
 
-        private void Start()
-        {
-            timeSinceLastSpawn = 0f;
-            _onMoveBullet?.Invoke();
-        }
-
         private void Update()
         {
             timeSinceLastSpawn += Time.deltaTime;
