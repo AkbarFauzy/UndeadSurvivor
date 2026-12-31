@@ -3,6 +3,7 @@ using UnityEngine;
 using Agate.MVC.Base;
 using Roguelike.Message;
 using Roguelike.Module.Exp;
+using Roguelike.Module.Stats;
 
 namespace Roguelike.Module.Player
 {
@@ -10,26 +11,60 @@ namespace Roguelike.Module.Player
     {
         private Rigidbody2D rbody;
         private LevelManagerController _levelManager;
+        private StatsController _stats;
+        private CircleCollider2D _magnet;
+        private Vector2 _direction;
 
         public override void SetView(PlayerView view)
         {
             base.SetView(view);
-            view.SetCallbacks(OnTriggerItem);
+            view.SetCallbacks(OnTriggerItem, OnTick);
             rbody = view.gameObject.GetComponent<Rigidbody2D>();
             _model.SetHealth(view.Stats.MaxHealth);
+            // Only the Magnet child has a circle collider now; weapons are attached later.
+            _magnet = view.GetComponentInChildren<CircleCollider2D>();
+            _model.SetMagnetRange(_magnet.radius);
         }
 
         public void OnMovePlayer(MovePlayerMessage message)
         {
-            Vector2 direction = message.Direction;
-            rbody.linearVelocity = direction * _model.Speed;
+            _direction = message.Direction;
+            Move();
+        }
+
+        private void Move()
+        {
+            rbody.linearVelocity = _direction * _stats.Get(StatType.MoveSpeed, _model.Speed);
+        }
+
+        public void OnStatsChanged(StatsChangedMessage message)
+        {
+            _model.ChangeMaxHealth(_stats.Get(StatType.MaxHealth, _model.BaseMaxHealth));
+            _magnet.radius = _stats.Get(StatType.PickupRange, _model.MagnetRange);
+            Move();
+        }
+
+        public void OnEnemyDefeated(EnemyDefeatedMessage message)
+        {
+            Heal(_stats.Get(StatType.HealthOnKill, 0f));
+        }
+
+        private void OnTick()
+        {
+            Heal(_stats.Get(StatType.HealthRegen, 0f) * Time.deltaTime);
+        }
+
+        private void Heal(float amount)
+        {
+            if (amount <= 0f || _model.CurrentHealth <= 0f) return;
+            _model.Heal(amount);
         }
 
         public void OnPickupExp(PickupExpOrbMessage message)
         {
             if (_model.CurrentHealth <= 0) return;
 
-            _model.AddExperience(message.Experience);
+            _model.AddExperience(_stats.Get(StatType.Experience, message.Experience));
             while (_model.Experience >= _levelManager.GetXPForLevel(_model.Level)) {
                 _model.SubstractExperience(_levelManager.GetXPForLevel(_model.Level));
                 _model.LevelUp();
@@ -43,7 +78,7 @@ namespace Roguelike.Module.Player
             if (_model.CurrentHealth <= 0) return;
             if (Time.time < _model.InvulnerableUntil) return;
 
-            _model.TakeDamage(message.Damage);
+            _model.TakeDamage(_stats.Get(StatType.DamageTaken, message.Damage));
             if (_model.CurrentHealth <= 0) {                                    
                 Publish<GameOverMessage>(new GameOverMessage());
                 return;

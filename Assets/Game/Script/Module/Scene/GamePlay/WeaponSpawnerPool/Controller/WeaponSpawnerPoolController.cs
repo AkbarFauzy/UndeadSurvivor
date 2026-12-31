@@ -37,6 +37,11 @@ namespace Roguelike.Module.Weapon {
             }
         }
 
+        public void SetSpawnSpeed(float speed)
+        {
+            _model.SetSpawnSpeed(speed);
+        }
+
         private void AddPoolObjects(int count)
         {
             for (int i = 0; i < count; i++)

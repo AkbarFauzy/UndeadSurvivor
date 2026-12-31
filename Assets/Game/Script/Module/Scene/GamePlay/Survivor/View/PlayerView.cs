@@ -9,11 +9,18 @@ namespace Roguelike.Module.Player {
     {
         public PlayerScriptableObject Stats;
         private UnityAction<GameObject> _onTriggerWithItem;
+        private UnityAction _onTick;
         [SerializeField] private Image HealthBar;
 
-        public void SetCallbacks(UnityAction<GameObject> onTriggerWithItem)
+        public void SetCallbacks(UnityAction<GameObject> onTriggerWithItem, UnityAction onTick)
         {
             _onTriggerWithItem = onTriggerWithItem;
+            _onTick = onTick;
+        }
+
+        private void Update()
+        {
+            _onTick?.Invoke();
         }
 
         public void Flash(float duration, float interval)

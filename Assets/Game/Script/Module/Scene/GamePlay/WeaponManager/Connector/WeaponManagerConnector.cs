@@ -14,12 +14,14 @@ namespace Roguelike.Module.Weapon
         {
             Subscribe<ShowPowerUpOptionsMessage>(_weaponManager.OnShowPowerUpOptions);
             Subscribe<PowerUpSelectedMessage>(_weaponManager.UpdateWeapons);
+            Subscribe<StatsChangedMessage>(_weaponManager.OnStatsChanged);
         }
 
         protected override void Disconnect()
         {
             Unsubscribe<ShowPowerUpOptionsMessage>(_weaponManager.OnShowPowerUpOptions);
             Unsubscribe<PowerUpSelectedMessage>(_weaponManager.UpdateWeapons);
+            Unsubscribe<StatsChangedMessage>(_weaponManager.OnStatsChanged);
         }
     }
 }

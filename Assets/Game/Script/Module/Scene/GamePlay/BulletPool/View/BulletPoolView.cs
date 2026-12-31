@@ -33,7 +33,7 @@ namespace Roguelike.Module.Bullet
         private void Update()
         {
             timeSinceLastBullet += Time.deltaTime;
-            if (timeSinceLastBullet > 1f) {
+            if (timeSinceLastBullet > _model.FireInterval) {
                 timeSinceLastBullet = 0;
                 _onSpawnBullet?.Invoke();
             }

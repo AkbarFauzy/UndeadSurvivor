@@ -9,6 +9,7 @@ namespace Roguelike.Module.Weapon {
         public float ObjectDamage { get; private set; }
         public int PoolSize { get; private set; }
         public int ObjectOnFieldCount { get; private set; }
+        public float SpawnSpeed { get; private set; } = 1f;
         public Transform SpawnPoint { get; private set; } = GameObject.FindGameObjectWithTag("Player").transform;
         
         private List<GameObject> ObjectPool = new List<GameObject>();
@@ -16,6 +17,12 @@ namespace Roguelike.Module.Weapon {
         public void SetObjectDamage(float damage)
         {
             ObjectDamage = damage;
+            SetDataAsDirty();
+        }
+
+        public void SetSpawnSpeed(float speed)
+        {
+            SpawnSpeed = speed;
             SetDataAsDirty();
         }
 
