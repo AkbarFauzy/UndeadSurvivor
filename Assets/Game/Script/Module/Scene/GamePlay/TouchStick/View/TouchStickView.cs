@@ -37,6 +37,8 @@ namespace Roguelike.Module.TouchStick
             _onDrag = onDrag;
             _onRelease = onRelease;
             _onMouseMove = onMouseMove;
+            // The tap that started the map counts as a touch.
+            _releasedAt = Time.unscaledTime;
         }
 
         protected override void InitRenderModel(ITouchStickModel model)
@@ -65,16 +67,30 @@ namespace Roguelike.Module.TouchStick
         // Reads the finger itself: when a mouse moves, Unity's input module forgets every touch without a "pointer up".
         private void FollowFinger()
         {
-            foreach (TouchControl touch in _screen.touches)
+            if (TryGetFinger(out Vector2 position))
             {
-                if (touch.touchId.ReadValue() != _finger || !touch.isInProgress) continue;
-
-                _onDrag?.Invoke(ToArea(touch.position.ReadValue()));
+                _onDrag?.Invoke(ToArea(position));
                 return;
             }
 
             _releasedAt = Time.unscaledTime;
             _onRelease?.Invoke();
+        }
+
+        private bool TryGetFinger(out Vector2 position)
+        {
+            position = Vector2.zero;
+            // The touchscreen can be unplugged.
+            if (!_screen.added) return false;
+
+            foreach (TouchControl touch in _screen.touches)
+            {
+                if (touch.touchId.ReadValue() != _finger || !touch.isInProgress) continue;
+
+                position = touch.position.ReadValue();
+                return true;
+            }
+            return false;
         }
 
         private Vector2 ToArea(Vector2 screenPosition)
