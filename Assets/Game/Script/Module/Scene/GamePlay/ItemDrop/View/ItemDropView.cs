@@ -9,6 +9,8 @@ namespace Roguelike.Module.ItemDrop
     {
         [SerializeField] private SpriteRenderer _icon;
         [SerializeField] private SpriteRenderer _frame;
+        [SerializeField] private Sprite _plainFrame;
+        [SerializeField] private Sprite _rareFrame;
 
         private UnityAction _onTick;
         private UnityAction<Transform> _onMagnetRange;
@@ -30,7 +32,10 @@ namespace Roguelike.Module.ItemDrop
             if (model.Item == null) return;
 
             _icon.sprite = model.Item.Base.Icon;
-            _frame.color = model.Item.Rarity.GetColor();
+            // Gold over the blue frame turns brown, so rare items have a gold frame of their own.
+            bool isRare = model.Item.Rarity == ItemRarity.Rare;
+            _frame.sprite = isRare ? _rareFrame : _plainFrame;
+            _frame.color = isRare ? Color.white : model.Item.Rarity.GetColor();
         }
 
         private void Update()

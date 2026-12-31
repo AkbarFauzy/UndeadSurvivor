@@ -33,8 +33,8 @@ namespace Roguelike.Module.ItemDrop
 
             Item item = ItemGenerator.Create(list, ItemGenerator.RollRarity(list, isBoss), _mapProgress.Model.SelectedIndex);
             // The last boss ends the run, so there is no time to walk to its item.
-            if (isBoss) Collect(item);
-            else GetDrop().Drop(item, message.LastPosition);
+            // With a full stash it falls to the ground, so an earlier boss's item can still be picked up.
+            if (!isBoss || !Collect(item)) GetDrop().Drop(item, message.LastPosition);
         }
 
         public bool Collect(Item item)

@@ -7221,7 +7221,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Rare helmet"
+  m_text: "Rare armour"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e486d825005ff6200fdf18d73aa061a5, type: 2}
   m_sharedMaterial: {fileID: 1957664704767025, guid: e486d825005ff6200fdf18d73aa061a5, type: 2}
@@ -7594,8 +7594,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: -128, y: 36}
-  m_SizeDelta: {x: 240, y: 88}
+  m_AnchoredPosition: {x: -138, y: 36}
+  m_SizeDelta: {x: 264, y: 88}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &13902200376626602
 CanvasRenderer:
@@ -7849,8 +7849,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 128, y: 36}
-  m_SizeDelta: {x: 240, y: 88}
+  m_AnchoredPosition: {x: 138, y: 36}
+  m_SizeDelta: {x: 264, y: 88}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &790007410542170287
 CanvasRenderer:
