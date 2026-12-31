@@ -9,6 +9,7 @@ using Roguelike.Module.Arena;
 using Roguelike.Module.ItemDrop;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Run;
+using Roguelike.Module.TouchStick;
 using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.GameplayCamera;
 using Roguelike.Module.GameplayAudio;
@@ -43,6 +44,8 @@ namespace Roguelike.Scene.Gameplay {
         public RunView RunView;
         [SerializeField]
         public ItemDropPoolView ItemDropPoolView;
+        [SerializeField]
+        public TouchStickView TouchStickView;
 
     }
 }

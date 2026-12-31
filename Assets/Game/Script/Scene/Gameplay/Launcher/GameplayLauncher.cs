@@ -13,6 +13,7 @@ using Roguelike.Module.ItemDrop;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Run;
 using Roguelike.Module.Stats;
+using Roguelike.Module.TouchStick;
 using Roguelike.Module.EnemySpawner;
 using Roguelike.Module.GameplayCamera;
 using Roguelike.Module.GameplayAudio;
@@ -37,6 +38,7 @@ namespace Roguelike.Scene.Gameplay
         private ArenaController _arena;
         private RunController _run;
         private ItemDropPoolController _itemDropPool;
+        private TouchStickController _touchStick;
 
         public override string SceneName { get { return GameScene.GamePlay; } }
 
@@ -53,6 +55,7 @@ namespace Roguelike.Scene.Gameplay
                new PassiveTreeConnector(),
                new RunConnector(),
                new ItemDropPoolConnector(),
+               new TouchStickConnector(),
             };
         }
 
@@ -74,6 +77,8 @@ namespace Roguelike.Scene.Gameplay
                new ArenaController(),
                new RunController(),
                new ItemDropPoolController(),
+               new TouchStickController(),
+               new AimController(),
             };
         }
 
@@ -88,6 +93,8 @@ namespace Roguelike.Scene.Gameplay
             _levelManager.SetView(_view.LevelManagerView);
             _hud.SetView(_view.HUDView);
             _camera.SetView(_view.CameraView);
+            // Before the weapons, which aim with it.
+            _touchStick.SetView(_view.TouchStickView);
             _weaponManager.SetView(_view.WeaponManagerView);
             _passiveTree.SetView(_view.PassiveTreeView);
             _run.SetView(_view.RunView);

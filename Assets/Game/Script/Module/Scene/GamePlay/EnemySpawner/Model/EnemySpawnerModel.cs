@@ -49,6 +49,23 @@ namespace Roguelike.Module.EnemySpawner
             SetDataAsDirty();
         }
 
+        public bool TryGetNearestEnemy(Vector2 from, out Vector2 position)
+        {
+            position = from;
+            float nearest = float.MaxValue;
+            foreach (GameObject enemy in EnemyPool)
+            {
+                // Aim at the body: a tall enemy's position is at its feet.
+                Vector2 body = enemy.TryGetComponent(out Collider2D collider) ? (Vector2)collider.bounds.center : (Vector2)enemy.transform.position;
+                float distance = (body - from).sqrMagnitude;
+                if (distance >= nearest) continue;
+
+                nearest = distance;
+                position = body;
+            }
+            return nearest < float.MaxValue;
+        }
+
         public GameObject GetEnemyInFront()
         {
             return EnemyPool[0];
