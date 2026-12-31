@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 837616849745769580}
   - component: {fileID: 3452455844167168026}
   - component: {fileID: 527032478277539961}
+  - component: {fileID: 152313168480970784}
+  - component: {fileID: 491189752794266012}
   m_Layer: 7
   m_Name: Boss
   m_TagString: Enemy
@@ -209,3 +211,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _artFacesLeft: 1
   _hitMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+--- !u!114 &152313168480970784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3054578400057537667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deb2929bdbae29bc09c6efbceb21dc42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames: []
+  _bodyFrameRate: 12
+  _holdTime: 0.8
+  _fadeTime: 0.4
+  _shake: 0.06
+  _burstFrames:
+  - {fileID: 120681844, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  - {fileID: 1849901279, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  - {fileID: 1509745353, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  - {fileID: -1852956298, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  - {fileID: -643010718, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  - {fileID: -902005396, guid: 34e96baf57f1256b2c87af16e067bacf, type: 3}
+  _burstFrameRate: 18
+  _burstCount: 5
+  _burstInterval: 0.18
+  _burstArea: {x: 2.2, y: 1.7}
+  _flashMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+  _playsWhileTimeIsStopped: 1
+--- !u!114 &491189752794266012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3054578400057537667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6623904ccd0bef001a64d57a2475ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames: []
+  _effectFrames:
+  - {fileID: 129254007, guid: aba598e9508b94f75f631ce62f8842cf, type: 3}
+  - {fileID: 1505571496, guid: aba598e9508b94f75f631ce62f8842cf, type: 3}
+  - {fileID: -614416542, guid: aba598e9508b94f75f631ce62f8842cf, type: 3}
+  - {fileID: 2020524302, guid: aba598e9508b94f75f631ce62f8842cf, type: 3}
+  - {fileID: -366388268, guid: aba598e9508b94f75f631ce62f8842cf, type: 3}
+  _effectOffset: {x: -3.3, y: -0.4}
+  _frameRate: 10
+  _range: 3.5
+  _cooldown: 2.5

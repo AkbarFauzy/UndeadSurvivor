@@ -378,6 +378,7 @@ GameObject:
   - component: {fileID: 6000924195560479507}
   - component: {fileID: 9037210475426448026}
   - component: {fileID: 1147955522799350312}
+  - component: {fileID: 402921375880812223}
   m_Layer: 6
   m_Name: PlayerView
   m_TagString: Player
@@ -839,3 +840,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _artFacesLeft: 0
   _hitMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+--- !u!114 &402921375880812223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7465857282625765072}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deb2929bdbae29bc09c6efbceb21dc42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames:
+  - {fileID: 1763204992, guid: 414ffaec5d69c5c5a9842afe7455b8c0, type: 3}
+  - {fileID: -1885590750, guid: 414ffaec5d69c5c5a9842afe7455b8c0, type: 3}
+  - {fileID: 26309953, guid: 414ffaec5d69c5c5a9842afe7455b8c0, type: 3}
+  _bodyFrameRate: 6
+  _holdTime: 0.4
+  _fadeTime: 0.4
+  _shake: 0
+  _burstFrames: []
+  _burstFrameRate: 18
+  _burstCount: 1
+  _burstInterval: 0.2
+  _burstArea: {x: 0, y: 0}
+  _flashMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+  _playsWhileTimeIsStopped: 1
