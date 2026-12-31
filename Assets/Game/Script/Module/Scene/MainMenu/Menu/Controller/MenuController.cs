@@ -10,12 +10,17 @@ namespace Roguelike.Module.Menu
         public override void SetView(MenuView view)
         {
             base.SetView(view);
-            view.SetCallbacks(OnPlay, OnShowSetting, OnExit);
+            view.SetCallbacks(OnPlay, OnShowEquipment, OnShowSetting, OnExit);
         }
 
         private void OnPlay()
         {
             Publish<ShowMapSelectMessage>(new ShowMapSelectMessage());
+        }
+
+        private void OnShowEquipment()
+        {
+            Publish<ShowEquipmentMessage>(new ShowEquipmentMessage());
         }
 
         private void OnShowSetting()

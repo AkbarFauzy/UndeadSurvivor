@@ -3,6 +3,7 @@ using Agate.MVC.Base;
 using Roguelike.Module.Menu;
 using Roguelike.Module.GameSetting;
 using Roguelike.Module.MapSelect;
+using Roguelike.Module.Equipment;
 
 namespace Roguelike.Scene.MainMenu
 {
@@ -14,6 +15,8 @@ namespace Roguelike.Scene.MainMenu
         public GameSettingView GameSettingView;
         [SerializeField]
         public MapSelectView MapSelectView;
+        [SerializeField]
+        public EquipmentView EquipmentView;
     }
 
 }

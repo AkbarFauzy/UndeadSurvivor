@@ -3,6 +3,7 @@ using UnityEngine;
 using Agate.MVC.Base;
 using Agate.MVC.Core;
 using Roguelike.Module.ConfigData;
+using Roguelike.Module.Items;
 using Roguelike.Module.MapProgress;
 
 
@@ -26,6 +27,7 @@ namespace Roguelike.Boot
              /*   new ProgressDataController(),*/
                 new ConfigDataController(),
                 new MapProgressController(),
+                new ItemStashController(),
                /* new GameAudioController()*/
             };
         }
