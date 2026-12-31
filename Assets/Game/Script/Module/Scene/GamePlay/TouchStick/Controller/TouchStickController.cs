@@ -18,7 +18,11 @@ namespace Roguelike.Module.TouchStick
         private static bool IsTouchLast()
         {
             if (Touchscreen.current == null) return false;
-            return Mouse.current == null || Touchscreen.current.lastUpdateTime > Mouse.current.lastUpdateTime;
+            if (Mouse.current == null) return true;
+
+            // Browsers send a mouse event of their own right after the tap.
+            double touched = Touchscreen.current.lastUpdateTime;
+            return touched > 0d && touched > Mouse.current.lastUpdateTime - TouchStickView.MouseDelay;
         }
 
         private void OnPress(Vector2 position)

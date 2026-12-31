@@ -3,12 +3,13 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.UI;
 
 namespace Roguelike.Module.TouchStick
 {
     // Covers the screen behind every button and window, so it only gets touches that nothing else takes.
-    public class TouchStickView : ObjectView<ITouchStickModel>, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    public class TouchStickView : ObjectView<ITouchStickModel>, IPointerDownHandler
     {
         [SerializeField] private RectTransform _area;
         [SerializeField] private RectTransform _ring;
@@ -17,12 +18,13 @@ namespace Roguelike.Module.TouchStick
         [SerializeField] private float _deadZone = 14f;
 
         // Browsers send a mouse event of their own right after a touch.
-        private const float MouseDelay = 0.5f;
+        public const float MouseDelay = 0.5f;
 
         private UnityAction<Vector2> _onPress;
         private UnityAction<Vector2> _onDrag;
         private UnityAction _onRelease;
         private UnityAction _onMouseMove;
+        private Touchscreen _screen;
         private int _finger;
         private float _releasedAt;
 
@@ -52,33 +54,27 @@ namespace Roguelike.Module.TouchStick
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (_model.IsHeld || Time.timeScale == 0f || !IsTouch(eventData)) return;
+            if (_model.IsHeld || Time.timeScale == 0f) return;
+            if (!(eventData is ExtendedPointerEventData pointer) || !(pointer.device is Touchscreen screen)) return;
 
-            _finger = eventData.pointerId;
+            _screen = screen;
+            _finger = pointer.touchId;
             _onPress?.Invoke(ToArea(eventData.position));
         }
 
-        public void OnDrag(PointerEventData eventData)
+        // Reads the finger itself: when a mouse moves, Unity's input module forgets every touch without a "pointer up".
+        private void FollowFinger()
         {
-            if (IsStickFinger(eventData)) _onDrag?.Invoke(ToArea(eventData.position));
-        }
+            foreach (TouchControl touch in _screen.touches)
+            {
+                if (touch.touchId.ReadValue() != _finger || !touch.isInProgress) continue;
 
-        public void OnPointerUp(PointerEventData eventData)
-        {
-            if (!IsStickFinger(eventData)) return;
+                _onDrag?.Invoke(ToArea(touch.position.ReadValue()));
+                return;
+            }
 
             _releasedAt = Time.unscaledTime;
             _onRelease?.Invoke();
-        }
-
-        private bool IsStickFinger(PointerEventData eventData)
-        {
-            return _model.IsHeld && eventData.pointerId == _finger;
-        }
-
-        private static bool IsTouch(PointerEventData eventData)
-        {
-            return eventData is ExtendedPointerEventData pointer && pointer.pointerType == UIPointerType.Touch;
         }
 
         private Vector2 ToArea(Vector2 screenPosition)
@@ -89,7 +85,13 @@ namespace Roguelike.Module.TouchStick
 
         private void Update()
         {
-            if (_model == null || !_model.IsTouchPlayed || _model.IsHeld) return;
+            if (_model == null || !_model.IsTouchPlayed) return;
+            if (_model.IsHeld)
+            {
+                FollowFinger();
+                return;
+            }
+
             if (Mouse.current == null || Time.unscaledTime - _releasedAt < MouseDelay) return;
             if (Mouse.current.delta.ReadValue() != Vector2.zero) _onMouseMove?.Invoke();
         }
