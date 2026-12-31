@@ -51,6 +51,8 @@ namespace Roguelike.Module.Player
 
         private void OnTick()
         {
+            // Bumping into enemies changes the velocity, so set it again every frame.
+            Move();
             Heal(_stats.Get(StatType.HealthRegen, 0f) * Time.deltaTime);
         }
 
