@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: The Black Cathedral
   Description: 'Everything at once, with two bosses. The last one comes after 5:00.'
-  GroundColor: {r: 0.5, g: 0.5, b: 0.75, a: 1}
+  Preview: {fileID: 239921770, guid: e4ce682700e56a0b9091c7eeaca67c0e, type: 3}
   Arena: {fileID: 11400000, guid: f37996aa14555ea4cd1342dedf1baa7e, type: 2}
   EnemyHealth: 1.4
   EnemyDamage: 1.25

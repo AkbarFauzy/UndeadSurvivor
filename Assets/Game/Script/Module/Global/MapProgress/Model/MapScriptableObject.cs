@@ -22,8 +22,8 @@ namespace Roguelike.Module.MapProgress
     {
         public string Name;
         [TextArea] public string Description;
-        [Tooltip("The colour of the map's card on the map screen.")]
-        public Color GroundColor = Color.white;
+        [Tooltip("Picture on the map's card, 252 x 192.")]
+        public Sprite Preview;
         [Tooltip("Ground, walls and props. Leave empty to use the default arena.")]
         public ArenaScriptableObject Arena;
         [Tooltip("Multiplies the health of every enemy on this map.")]

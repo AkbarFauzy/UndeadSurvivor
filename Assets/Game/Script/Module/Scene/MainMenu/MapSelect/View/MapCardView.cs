@@ -18,7 +18,8 @@ namespace Roguelike.Module.MapSelect
         {
             _nameText.text = map.Name;
             _descriptionText.text = isUnlocked ? map.Description : "Win the map before this one to unlock it.";
-            _preview.color = isUnlocked ? map.GroundColor : new Color(0.2f, 0.2f, 0.25f);
+            _preview.sprite = map.Preview;
+            _preview.color = isUnlocked ? Color.white : new Color(0.25f, 0.25f, 0.3f);
             _button.interactable = isUnlocked;
             _button.onClick.AddListener(onClick);
         }

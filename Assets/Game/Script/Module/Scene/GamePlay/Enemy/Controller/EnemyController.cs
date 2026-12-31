@@ -32,7 +32,7 @@ namespace Roguelike.Module.Enemy {
 
         private void OnMove(Transform playerPosition)
         {
-            Vector2 position = _view.transform.position;
+            Vector2 position = _view.rbody.position;
             Vector2 target = playerPosition.position;
             if (_view.TouchedSolid.HasValue)
             {

@@ -55,8 +55,12 @@ namespace Roguelike.Module.Enemy
         private void Update()
         {
             _onTick?.Invoke();
-            // A burn may just have killed it.
-            if (gameObject.activeSelf) _onMovePosition?.Invoke(_model.PlayerPosition);
+        }
+
+        // One step per physics step, so that enemies are as fast on a slow phone as on a fast computer.
+        private void FixedUpdate()
+        {
+            _onMovePosition?.Invoke(_model.PlayerPosition);
         }
 
         private void OnCollisionEnter2D(Collision2D collision)

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: The Infernal Pit
   Description: 'Strong enemies from the start and many traps. The boss comes after 4:00.'
-  GroundColor: {r: 1, g: 0.6, b: 0.5, a: 1}
+  Preview: {fileID: 7287395, guid: 06f2e7b1aa655aa8146d288676497f15, type: 3}
   Arena: {fileID: 11400000, guid: d9e580b0fff92aea63bd60d534cdef42, type: 2}
   EnemyHealth: 1.3
   EnemyDamage: 1.25

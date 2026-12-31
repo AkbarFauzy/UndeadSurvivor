@@ -22,11 +22,13 @@ namespace Roguelike.Module.Run
         // Seconds to watch the last death before the result covers it.
         private const float ResultDelay = 1.3f;
 
+        private UnityAction _onPause;
         private UnityAction _onBack;
         private bool _isResultDelayed;
 
         public void SetCallbacks(UnityAction onPause, UnityAction onResume, UnityAction onRetry, UnityAction onNextMap, UnityAction onMainMenu, UnityAction onBack)
         {
+            _onPause = onPause;
             _onBack = onBack;
             _pauseButton.onClick.AddListener(onPause);
             _resumeButton.onClick.AddListener(onResume);
@@ -79,6 +81,8 @@ namespace Roguelike.Module.Run
             // Hidden while cards, the passive tree or a result are on screen.
             _pauseButton.gameObject.SetActive(Time.timeScale > 0f);
 
+            // The web page covers the game while a phone is held upright.
+            if (Application.isMobilePlatform && Screen.height > Screen.width) _onPause?.Invoke();
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) _onBack?.Invoke();
         }
     }
