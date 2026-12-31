@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9957cc339683ee29d4b6023fc0aa7b9, type: 3}
+  m_Name: ItemList
+  m_EditorClassIdentifier: 
+  DropChance: 2
+  MagicChance: 35
+  RareChance: 8
+  BossRareChance: 40
+  BonusPercentPerMap: 15
+  StashSize: 35
+  Bases:
+  - {fileID: 11400000, guid: 4f2307445983e38677be446d2f0a0674, type: 2}
+  - {fileID: 11400000, guid: 4f7806c754b0a9a9f8a50a8f805fdc9e, type: 2}
+  - {fileID: 11400000, guid: 6dd228ea8e7387c0bde77e219ea2eeae, type: 2}
+  - {fileID: 11400000, guid: 80840db84a24053bfb9eea44df8ee1d2, type: 2}
+  - {fileID: 11400000, guid: 44c25071f7723bb8aeaf7deff31561c2, type: 2}
+  - {fileID: 11400000, guid: 0f9c0c7ea05439baeac0b2561466bb81, type: 2}
+  - {fileID: 11400000, guid: 2d1c1b6f56ed7070089ca99904b062fd, type: 2}
+  - {fileID: 11400000, guid: 370178294cb014253617393d12cfb7ac, type: 2}
+  - {fileID: 11400000, guid: f615b571680d1f246790fcf8faf98aaf, type: 2}
+  - {fileID: 11400000, guid: 43d46f104200b280dcf23422ed94f505, type: 2}
+  - {fileID: 11400000, guid: 54c206665b487281b861d40737d8b719, type: 2}
+  - {fileID: 11400000, guid: 121008b0d6aaeacfab3a9948b4ea5c6a, type: 2}
+  - {fileID: 11400000, guid: e81faa17407b3f207f4eadf6e9262c10, type: 2}
+  - {fileID: 11400000, guid: 81e433e387db1cda6642244fc4a1c8d1, type: 2}
+  - {fileID: 11400000, guid: 1f01d89a5fc2d01a3bfb7e53df0cbbed, type: 2}
+  - {fileID: 11400000, guid: e4f5a3e99b6632f95de3bfbc3cd1792c, type: 2}
+  - {fileID: 11400000, guid: c2ecc290eb524f4b75259126fa1fe694, type: 2}
+  - {fileID: 11400000, guid: 59f6f10e4d18d07c504830a29942c596, type: 2}
+  Affixes:
+  - Name: Brutal
+    Stat: 0
+    Type: 1
+    Min: 6
+    Max: 14
+    Step: 1
+    Slots: 000000000400000005000000
+  - Name: Deadly
+    Stat: 1
+    Type: 0
+    Min: 2
+    Max: 5
+    Step: 1
+    Slots: 000000000100000004000000
+  - Name: Savage
+    Stat: 2
+    Type: 0
+    Min: 10
+    Max: 25
+    Step: 1
+    Slots: 0000000005000000
+  - Name: Swift
+    Stat: 3
+    Type: 1
+    Min: 4
+    Max: 10
+    Step: 1
+    Slots: 0000000004000000
+  - Name: Vast
+    Stat: 4
+    Type: 1
+    Min: 5
+    Max: 12
+    Step: 1
+    Slots: 000000000100000005000000
+  - Name: Fleet
+    Stat: 6
+    Type: 1
+    Min: 4
+    Max: 10
+    Step: 1
+    Slots: 03000000
+  - Name: Sturdy
+    Stat: 7
+    Type: 0
+    Min: 1
+    Max: 2
+    Step: 1
+    Slots: 01000000020000000300000005000000
+  - Name: Healing
+    Stat: 8
+    Type: 0
+    Min: 0.05
+    Max: 0.15
+    Step: 0.01
+    Slots: 020000000400000005000000
+  - Name: Vampiric
+    Stat: 9
+    Type: 0
+    Min: 0.02
+    Max: 0.06
+    Step: 0.01
+    Slots: 0200000004000000
+  - Name: Guarded
+    Stat: 10
+    Type: 1
+    Min: -8
+    Max: -3
+    Step: 1
+    Slots: 010000000200000003000000
+  - Name: Magnetic
+    Stat: 11
+    Type: 1
+    Min: 10
+    Max: 25
+    Step: 1
+    Slots: 0400000003000000
+  - Name: Wise
+    Stat: 12
+    Type: 1
+    Min: 5
+    Max: 12
+    Step: 1
+    Slots: 010000000400000005000000
+  - Name: Burning
+    Stat: 14
+    Type: 0
+    Min: 10
+    Max: 20
+    Step: 1
+    Slots: 00000000
+  - Name: Freezing
+    Stat: 15
+    Type: 0
+    Min: 8
+    Max: 15
+    Step: 1
+    Slots: 00000000
+  - Name: Piercing
+    Stat: 13
+    Type: 0
+    Min: 1
+    Max: 1
+    Step: 1
+    Slots: 00000000

@@ -9,6 +9,7 @@ using Roguelike.Module.Exp;
 using Roguelike.Module.HUD;
 using Roguelike.Module.ObstacleSpawner;
 using Roguelike.Module.Arena;
+using Roguelike.Module.ItemDrop;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Run;
 using Roguelike.Module.Stats;
@@ -35,6 +36,7 @@ namespace Roguelike.Scene.Gameplay
         private PassiveTreeController _passiveTree;
         private ArenaController _arena;
         private RunController _run;
+        private ItemDropPoolController _itemDropPool;
 
         public override string SceneName { get { return GameScene.GamePlay; } }
 
@@ -50,6 +52,7 @@ namespace Roguelike.Scene.Gameplay
                new GameplayAudioConnector(),
                new PassiveTreeConnector(),
                new RunConnector(),
+               new ItemDropPoolConnector(),
             };
         }
 
@@ -70,6 +73,7 @@ namespace Roguelike.Scene.Gameplay
                new PassiveTreeController(),
                new ArenaController(),
                new RunController(),
+               new ItemDropPoolController(),
             };
         }
 
@@ -87,6 +91,8 @@ namespace Roguelike.Scene.Gameplay
             _weaponManager.SetView(_view.WeaponManagerView);
             _passiveTree.SetView(_view.PassiveTreeView);
             _run.SetView(_view.RunView);
+            // Last: it applies the worn items to the player and the weapons.
+            _itemDropPool.SetView(_view.ItemDropPoolView);
             yield return null;
         }
 

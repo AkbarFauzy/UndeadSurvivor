@@ -32,6 +32,11 @@ namespace Roguelike.Module.Run
             _model.AddKill();
         }
 
+        public void OnItemFound(ItemFoundMessage message)
+        {
+            _model.AddItem();
+        }
+
         public void OnGameWon(GameWonMessage message)
         {
             if (End(RunState.Won)) _mapProgress.CompleteSelected();

@@ -8,6 +8,7 @@ namespace Roguelike.Module.Run
         public string MapName { get; }
         public bool HasNextMap { get; }
         public int Kills { get; }
+        public int ItemsFound { get; }
         public int Level { get; }
         public float Time { get; }
     }
