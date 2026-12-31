@@ -97,6 +97,7 @@ namespace Roguelike.Scene.Gameplay
             _touchStick.SetView(_view.TouchStickView);
             _weaponManager.SetView(_view.WeaponManagerView);
             _passiveTree.SetView(_view.PassiveTreeView);
+            // After the player and the weapons: it applies the chosen map modifiers to them.
             _run.SetView(_view.RunView);
             // Last: it applies the worn items to the player and the weapons.
             _itemDropPool.SetView(_view.ItemDropPoolView);

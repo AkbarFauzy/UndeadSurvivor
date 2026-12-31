@@ -12,13 +12,20 @@ namespace Roguelike.Module.MapProgress
         public override IEnumerator Initialize()
         {
             yield return base.Initialize();
-            _model.SetMaps(Resources.Load<MapListScriptableObject>("Prefab/Map/MapList").Maps);
+            MapListScriptableObject list = Resources.Load<MapListScriptableObject>("Prefab/Map/MapList");
+            _model.SetMaps(list.Maps);
+            _model.SetModifiers(list.Modifiers);
             _model.SetUnlockedCount(PlayerPrefs.GetInt(UnlockedKey, 1));
         }
 
         public bool Select(int index)
         {
             return _model.Select(index);
+        }
+
+        public void ToggleModifier(int index)
+        {
+            _model.ToggleModifier(index);
         }
 
         public void CompleteSelected()

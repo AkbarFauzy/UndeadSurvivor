@@ -6,6 +6,7 @@ using Roguelike.Module.HUD;
 using Roguelike.Module.MapProgress;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Player;
+using Roguelike.Module.Stats;
 using Roguelike.Utility;
 using UnityEngine;
 
@@ -18,13 +19,16 @@ namespace Roguelike.Module.Run
         private PassiveTreeController _passiveTree;
         private PlayerController _player;
         private HUDController _hud;
+        private StatsController _stats;
         private bool _isLeaving;
 
         public override void SetView(RunView view)
         {
-            _model.SetMap(_mapProgress.Model.Selected.Name, _mapProgress.Model.HasNext);
+            MapEffects effects = _mapProgress.Model.Effects;
+            _model.SetMap(_mapProgress.Model.Selected.Name, _mapProgress.Model.HasNext, effects.ItemBonus);
             view.SetCallbacks(OnPause, OnResume, OnRetry, OnNextMap, OnMainMenu, OnBack);
             base.SetView(view);
+            _stats.AddModifiers(effects.Player);
         }
 
         public void OnEnemyDefeated(EnemyDefeatedMessage message)

@@ -60,10 +60,12 @@ namespace Roguelike.Module.Enemy
             }
         }
 
-        public void Init(EnemySpawnerScriptableObject stat, MapScriptableObject map) {
-            SetHealth(stat.Health * map.EnemyHealth);
-            SetDamage(stat.Damage * map.EnemyDamage);
-            SetSpeed(Speed * map.EnemySpeed);
+        public void Init(EnemySpawnerScriptableObject stat, MapScriptableObject map, MapEffects effects) {
+            // Bosses are the enemies that do not come back.
+            float bossHealth = stat.IsRespawn ? 1f : effects.BossHealth;
+            SetHealth(stat.Health * map.EnemyHealth * effects.EnemyHealth * bossHealth);
+            SetDamage(stat.Damage * map.EnemyDamage * effects.EnemyDamage);
+            SetSpeed(Speed * map.EnemySpeed * effects.EnemySpeed);
             SetIsRespawn(stat.IsRespawn);
             SetExp(stat.Exp);
         }
