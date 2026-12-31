@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b37cd8ffd8209f0f21160562db9fc08a, type: 3}
   m_Name: Map2_DustyFields
   m_EditorClassIdentifier: 
-  Name: Dusty Fields
+  Name: The Rotting Mire
   Description: 'More kinds of enemies and the first traps. The boss comes after 3:00.'
-  GroundColor: {r: 1, g: 0.86, b: 0.6, a: 1}
+  GroundColor: {r: 0.65, g: 0.85, b: 0.55, a: 1}
   EnemyHealth: 1.1
   EnemyDamage: 1
   EnemySpeed: 1
