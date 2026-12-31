@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shockwave
   m_EditorClassIdentifier: 
   Name: Shockwave
-  Icon: {fileID: -1155795190, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
+  Icon: {fileID: -2032229324, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
   Weapons: 0000000002000000030000000400000005000000
   Modifiers:
   - Stat: 16

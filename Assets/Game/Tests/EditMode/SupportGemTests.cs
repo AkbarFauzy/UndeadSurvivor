@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
+using Agate.MVC.Base;
 using Roguelike.Module.Enemy;
 using Roguelike.Module.Stats;
 using Roguelike.Module.SupportGem;
@@ -131,6 +132,29 @@ namespace Roguelike.Tests
                     if (option.Gem != null) Assert.IsTrue(option.Weapon.Model.CanTakeGem(option.Gem));
                 }
             }
+        }
+
+        [Test]
+        public void Hit_DoesNotTouchAnEnemyThatJustDied()
+        {
+            var weapon = new WeaponController();
+            Context.Instance.RegisterDependencies(typeof(StatsController), new StatsController());
+            Context.Instance.InjectDependencies(weapon);
+            Context.Instance.UnregisterDependencies(typeof(StatsController));
+            var enemyObject = new GameObject("Enemy");
+            _objects.Add(enemyObject);
+            var enemy = enemyObject.AddComponent<EnemyView>();
+            int hits = 0;
+            enemy.OnTakeDamage = damage =>
+            {
+                hits++;
+                enemyObject.SetActive(false);
+            };
+
+            weapon.Hit(enemy, 1f);
+            weapon.Hit(enemy, 1f);
+
+            Assert.AreEqual(1, hits);
         }
 
         [Test]

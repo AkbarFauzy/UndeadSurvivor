@@ -91,6 +91,9 @@ namespace Roguelike.Module.Weapon
         // One hit of this weapon, with the player's bonuses and the weapon's own gems.
         public void Hit(EnemyView enemy, float baseDamage)
         {
+            // Another hit in the same physics step has already killed it.
+            if (!enemy.gameObject.activeSelf) return;
+
             float damage = _stats.RollDamage(baseDamage, _model.GemModifiers);
             Vector2 position = enemy.transform.position;
 
