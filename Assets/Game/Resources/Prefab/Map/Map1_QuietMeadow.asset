@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: The Sunken Crypt
   Description: 'A gentle start. The boss comes after 2:30.'
   GroundColor: {r: 1, g: 1, b: 1, a: 1}
+  Arena: {fileID: 11400000, guid: 70269bf0708bc220e81bebc99bfc11b9, type: 2}
   EnemyHealth: 1
   EnemyDamage: 1
   EnemySpeed: 1

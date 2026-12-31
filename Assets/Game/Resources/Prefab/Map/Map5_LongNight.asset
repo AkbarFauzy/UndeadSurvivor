@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: The Black Cathedral
   Description: 'Everything at once, with two bosses. The last one comes after 5:00.'
   GroundColor: {r: 0.5, g: 0.5, b: 0.75, a: 1}
+  Arena: {fileID: 11400000, guid: f37996aa14555ea4cd1342dedf1baa7e, type: 2}
   EnemyHealth: 1.4
   EnemyDamage: 1.25
   EnemySpeed: 1.1

@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ca36615f5f2dc39255dd6b7eb89c0d8, type: 3}
+  m_Name: Pit
+  m_EditorClassIdentifier: 
+  Title: The Infernal Pit
+  Size: {x: 56, y: 56}
+  Floor:
+  - {fileID: 1150208884, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -85542755, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -163470763, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1933307396, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1468405017, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1731440936, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -318769998, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  Patch:
+  - {fileID: 28173588, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -816572902, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1023688422, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 812178774, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 474233267, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -28909789, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 787909174, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  PatchCoverage: 0.35
+  Paving:
+  - {fileID: 682825366, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1508423863, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 643090748, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -228384018, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1035370159, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1687961549, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  Wall:
+  - {fileID: -979198853, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -1460673883, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -177589779, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -647595107, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 310703921, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -1301482808, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 1585404932, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -1730413079, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  WallTop:
+  - {fileID: -2062739219, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 301566796, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -1981271615, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 1055031988, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowNorth: {fileID: 745759900, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowWest: {fileID: -1418319340, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowEast: {fileID: 1657203006, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  Props:
+  - Symbol: l
+    Sprites:
+    - {fileID: -688270397, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+    - {fileID: 1640222747, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+    - {fileID: 299775108, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+    - {fileID: 627193739, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+    FramesPerSecond: 3
+    Solid: 1
+    Scattered: 34
+    Glow: {r: 1, g: 0.35, b: 0.1, a: 0.21}
+    GlowRadius: 2.5
+  - Symbol: c
+    Sprites:
+    - {fileID: 520401402, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1225572433, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 1986844461, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 875412927, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: g
+    Sprites:
+    - {fileID: 1805448115, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 541522748, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: s
+    Sprites:
+    - {fileID: -839339278, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -665457318, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 1073417700, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: a
+    Sprites:
+    - {fileID: -923610768, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -2111041362, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1878279001, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1664528996, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1782716570, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -404567890, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 468257077, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 825719837, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 10
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 1, g: 0.5, b: 0.15, a: 0.23}
+    GlowRadius: 5
+  - Symbol: t
+    Sprites:
+    - {fileID: -1464550016, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -395839820, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -964903499, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1500267310, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 8
+    Solid: 0
+    Scattered: 0
+    Glow: {r: 1, g: 0.45, b: 0.15, a: 0.18}
+    GlowRadius: 4
+  SetPieces:
+  - Name: Start
+    AtStart: 1
+    Count: 0
+    Rows:
+    - '  ........  '
+    - ' .t......t. '
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - ' .t......t. '
+    - '  ........  '
+  - Name: Fire altar
+    AtStart: 0
+    Count: 3
+    Rows:
+    - '  .....  '
+    - '.l.....l.'
+    - '.........'
+    - '.........'
+    - '....a....'
+    - '.........'
+    - '.........'
+    - '.l.....l.'
+    - '  .....  '
+  - Name: Imp court
+    AtStart: 0
+    Count: 2
+    Rows:
+    - 'g..g..g..g'
+    - '..........'
+    - '..........'
+    - '.g..t..g..'
+    - '..........'
+    - '..........'
+    - 'g..g..g..g'
+  - Name: Shrine
+    AtStart: 0
+    Count: 2
+    Rows:
+    - '  .....  '
+    - ' .t...t. '
+    - '.........'
+    - '.........'
+    - '....s....'
+    - '.........'
+    - '.........'
+    - ' .t...t. '
+    - '  .....  '
+  - Name: Ruin
+    AtStart: 0
+    Count: 3
+    Rows:
+    - 'c..c  '
+    - '......'
+    - '  ....'
+    - 'c..t..'
+    - '    ..'
+  GroundColor: {r: 1, g: 0.9, b: 0.9, a: 1}
+  WallColor: {r: 0.75, g: 0.65, b: 0.65, a: 1}
+  PropColor: {r: 1, g: 0.88, b: 0.85, a: 1}
+  Vignette: {r: 0.06, g: 0, b: 0, a: 0.75}
