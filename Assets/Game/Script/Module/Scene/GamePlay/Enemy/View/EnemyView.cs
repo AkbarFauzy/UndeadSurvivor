@@ -8,6 +8,8 @@ namespace Roguelike.Module.Enemy
     public class EnemyView : ObjectView<IEnemyModel>
     {
         public Rigidbody2D rbody;
+        // Centre of the solid prop this enemy is pressed against.
+        public Vector2? TouchedSolid { get; private set; }
 
 
         public UnityAction<float> OnTakeDamage;
@@ -43,6 +45,22 @@ namespace Roguelike.Module.Enemy
             {
                 _onDamagingPlayer?.Invoke();
             }
+            if (IsSolid(collision)) TouchedSolid = collision.collider.bounds.center;
+        }
+
+        private void OnCollisionExit2D(Collision2D collision)
+        {
+            if (IsSolid(collision)) TouchedSolid = null;
+        }
+
+        private void OnDisable()
+        {
+            TouchedSolid = null;
+        }
+
+        private static bool IsSolid(Collision2D collision)
+        {
+            return collision.gameObject.layer == LayerMask.NameToLayer("Scenery");
         }
 
         private void OnCollisionStay2D(Collision2D collision)

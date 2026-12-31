@@ -15,10 +15,14 @@ MonoBehaviour:
   Title: The Black Cathedral
   Size: {x: 60, y: 60}
   Floor:
-  - {fileID: 632221922, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
-  - {fileID: -1783689569, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
-  - {fileID: 1075439037, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
-  - {fileID: 1410885254, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 945427161, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1541178323, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1679732583, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1383281422, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 34332309, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1664324035, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1378156825, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1661089975, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
   Patch:
   - {fileID: 1579874829, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
   - {fileID: -529862310, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
@@ -35,7 +39,6 @@ MonoBehaviour:
   - {fileID: -456210934, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
   - {fileID: -1675984874, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
   Wall:
-  - {fileID: 861510162, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
   - {fileID: 2075050033, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
   - {fileID: -1739543757, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
   - {fileID: -329758602, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
@@ -74,7 +77,6 @@ MonoBehaviour:
   - Symbol: s
     Sprites:
     - {fileID: -839339278, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
-    - {fileID: 1883761553, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
     - {fileID: -665457318, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
     FramesPerSecond: 0
     Solid: 1
@@ -87,7 +89,7 @@ MonoBehaviour:
     FramesPerSecond: 0
     Solid: 1
     Scattered: 0
-    Glow: {r: 0.6, g: 0.25, b: 1, a: 0.32}
+    Glow: {r: 0.6, g: 0.25, b: 1, a: 0.21}
     GlowRadius: 5
   - Symbol: t
     Sprites:
@@ -98,7 +100,7 @@ MonoBehaviour:
     FramesPerSecond: 8
     Solid: 0
     Scattered: 0
-    Glow: {r: 0.95, g: 0.15, b: 0.15, a: 0.32}
+    Glow: {r: 0.95, g: 0.15, b: 0.15, a: 0.21}
     GlowRadius: 4
   - Symbol: k
     Sprites:
@@ -106,7 +108,7 @@ MonoBehaviour:
     FramesPerSecond: 0
     Solid: 1
     Scattered: 10
-    Glow: {r: 0.9, g: 0.1, b: 0.1, a: 0.22}
+    Glow: {r: 0.9, g: 0.1, b: 0.1, a: 0.14}
     GlowRadius: 3
   - Symbol: r
     Sprites:

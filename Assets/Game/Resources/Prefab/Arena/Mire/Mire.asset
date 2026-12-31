@@ -86,7 +86,7 @@ MonoBehaviour:
     FramesPerSecond: 0
     Solid: 1
     Scattered: 0
-    Glow: {r: 0.5, g: 1, b: 0.3, a: 0.22}
+    Glow: {r: 0.5, g: 1, b: 0.3, a: 0.14}
     GlowRadius: 4
   - Symbol: t
     Sprites:
@@ -97,7 +97,7 @@ MonoBehaviour:
     FramesPerSecond: 8
     Solid: 0
     Scattered: 0
-    Glow: {r: 0.55, g: 0.9, b: 0.3, a: 0.24}
+    Glow: {r: 0.55, g: 0.9, b: 0.3, a: 0.16}
     GlowRadius: 4
   - Symbol: r
     Sprites:

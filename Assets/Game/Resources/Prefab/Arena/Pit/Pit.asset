@@ -65,7 +65,7 @@ MonoBehaviour:
     FramesPerSecond: 3
     Solid: 1
     Scattered: 34
-    Glow: {r: 1, g: 0.35, b: 0.1, a: 0.32}
+    Glow: {r: 1, g: 0.35, b: 0.1, a: 0.21}
     GlowRadius: 2.5
   - Symbol: c
     Sprites:
@@ -110,7 +110,7 @@ MonoBehaviour:
     FramesPerSecond: 10
     Solid: 1
     Scattered: 0
-    Glow: {r: 1, g: 0.5, b: 0.15, a: 0.35}
+    Glow: {r: 1, g: 0.5, b: 0.15, a: 0.23}
     GlowRadius: 5
   - Symbol: t
     Sprites:
@@ -121,7 +121,7 @@ MonoBehaviour:
     FramesPerSecond: 8
     Solid: 0
     Scattered: 0
-    Glow: {r: 1, g: 0.45, b: 0.15, a: 0.28}
+    Glow: {r: 1, g: 0.45, b: 0.15, a: 0.18}
     GlowRadius: 4
   SetPieces:
   - Name: Start
