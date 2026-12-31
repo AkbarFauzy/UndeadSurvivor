@@ -1,3 +1,4 @@
+using System.Collections;
 using Agate.MVC.Base;
 using TMPro;
 using UnityEngine;
@@ -18,7 +19,11 @@ namespace Roguelike.Module.Run
         [SerializeField] private Button _retryButton;
         [SerializeField] private Button _mainMenuButton;
 
+        // Seconds to watch the last death before the result covers it.
+        private const float ResultDelay = 1.3f;
+
         private UnityAction _onBack;
+        private bool _isResultDelayed;
 
         public void SetCallbacks(UnityAction onPause, UnityAction onResume, UnityAction onRetry, UnityAction onNextMap, UnityAction onMainMenu, UnityAction onBack)
         {
@@ -36,13 +41,26 @@ namespace Roguelike.Module.Run
 
         protected override void UpdateRenderModel(IRunModel model)
         {
-            _panel.SetActive(model.State != RunState.Playing);
+            bool isResult = model.State == RunState.Won || model.State == RunState.Lost;
+            if (isResult && !_isResultDelayed)
+            {
+                _isResultDelayed = true;
+                StartCoroutine(ShowPanelLater());
+            }
+            if (!isResult) _panel.SetActive(model.State == RunState.Paused);
             if (model.State == RunState.Playing) return;
 
             _titleText.text = GetTitle(model.State);
             _statsText.text = $"{model.MapName}\nTime {Mathf.FloorToInt(model.Time / 60f):00}:{Mathf.FloorToInt(model.Time % 60f):00}\nLevel {model.Level}\nKills {model.Kills}";
             _resumeButton.gameObject.SetActive(model.State == RunState.Paused);
             _nextMapButton.gameObject.SetActive(model.State == RunState.Won && model.HasNextMap);
+        }
+
+        // The game's time is stopped by now, so wait in real time.
+        private IEnumerator ShowPanelLater()
+        {
+            yield return new WaitForSecondsRealtime(ResultDelay);
+            _panel.SetActive(true);
         }
 
         private static string GetTitle(RunState state)

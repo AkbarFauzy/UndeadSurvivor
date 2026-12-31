@@ -12,6 +12,8 @@ namespace Roguelike.Module.Bullet
         public int PoolSize { get; private set; } = 15;
         public float FireInterval { get; private set; } = 1f;
         public int ExtraBullets { get; private set; }
+        // How many enemies a bullet flies through before it stops at one.
+        public int Pierce { get; private set; }
         public GameObject BulletPrefab { get; private set; }
         public Transform SpawnPoint { get; private set; } = GameObject.FindGameObjectWithTag("Player").transform;
         public Vector3 DespawnPosition { get; private set; } = new Vector3(25f, 25f, 25f);
@@ -32,6 +34,12 @@ namespace Roguelike.Module.Bullet
         public void SetExtraBullets(int count)
         {
             ExtraBullets = count;
+            SetDataAsDirty();
+        }
+
+        public void SetPierce(int count)
+        {
+            Pierce = count;
             SetDataAsDirty();
         }
 

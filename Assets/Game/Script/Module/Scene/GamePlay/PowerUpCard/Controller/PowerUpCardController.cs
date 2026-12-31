@@ -24,24 +24,19 @@ namespace Roguelike.Module.HUD
             view.SetCallbacks(OnClickCard);
         }
 
-        public void UpdateCard(WeaponController weapon) {
-            var model = weapon.Model;
-            _model.SetWeapon(weapon);
-            _model.SetName(model.WeaponName);
-            _model.SetDescription(model.NextLevelDescription);
-            _model.SetIcon(model.Icon);
-            _model.SetNextLevel(model.WeaponLevel + 1);
+        public void UpdateCard(PowerUpOption option) {
+            _model.SetOption(option);
             _view.gameObject.SetActive(true);
         }
 
         public void HideCard() {
-            _model.SetWeapon(null);
+            _model.SetOption(null);
             _view.gameObject.SetActive(false);
         }
 
         public void OnClickCard()
         {
-            Publish<PowerUpSelectedMessage>(new PowerUpSelectedMessage(_model.PowerUpController));
+            Publish<PowerUpSelectedMessage>(new PowerUpSelectedMessage(_model.Option));
             Publish<HidePowerUpOptionsMessage>(new HidePowerUpOptionsMessage());
         }
 

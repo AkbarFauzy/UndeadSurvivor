@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 837616849745769580}
   - component: {fileID: 3452455844167168026}
   - component: {fileID: 965585294670606063}
+  - component: {fileID: 778538718998235072}
+  - component: {fileID: 826405832718027142}
   m_Layer: 7
   m_Name: Boss2
   m_TagString: Enemy
@@ -145,7 +147,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8192
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -165,7 +167,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8192
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -209,3 +211,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _artFacesLeft: 1
   _hitMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+--- !u!114 &778538718998235072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3054578400057537667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deb2929bdbae29bc09c6efbceb21dc42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames: []
+  _bodyFrameRate: 12
+  _holdTime: 0.8
+  _fadeTime: 0.4
+  _shake: 0.06
+  _burstFrames:
+  - {fileID: 903699659, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 1904877504, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: -41585993, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 486200243, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 4906627, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 665910898, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: -145639837, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 792621569, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  _burstFrameRate: 18
+  _burstCount: 5
+  _burstInterval: 0.18
+  _burstArea: {x: 1.8, y: 2.5}
+  _flashMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+  _playsWhileTimeIsStopped: 1
+--- !u!114 &826405832718027142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3054578400057537667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6623904ccd0bef001a64d57a2475ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames:
+  - {fileID: 755353483, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 94562010, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 2008052454, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 1964176955, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 1115956477, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: -1755703798, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 929647683, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 317442845, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 1868732415, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: -396232212, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  - {fileID: 2130602235, guid: fc63218f24a38cae7dd9519b6d280bd3, type: 3}
+  _effectFrames: []
+  _effectOffset: {x: 0, y: 0}
+  _frameRate: 10
+  _range: 3.5
+  _cooldown: 2.5

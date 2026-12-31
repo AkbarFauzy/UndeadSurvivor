@@ -16,5 +16,9 @@ namespace Roguelike.Module.Stats
         DamageTaken,
         PickupRange,
         Experience,
+        Pierce,
+        Burn,
+        Chill,
+        Splash,
     }
 }

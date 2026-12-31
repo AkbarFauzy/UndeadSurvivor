@@ -1,0 +1,176 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ca36615f5f2dc39255dd6b7eb89c0d8, type: 3}
+  m_Name: Mire
+  m_EditorClassIdentifier: 
+  Title: The Rotting Mire
+  Size: {x: 60, y: 52}
+  Floor:
+  - {fileID: -852392762, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -71036474, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1843175025, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 173564277, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  Patch:
+  - {fileID: 322144019, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 322144019, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -2008157074, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -2044924308, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -178942763, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  PatchCoverage: 0.28
+  Paving:
+  - {fileID: -4961520, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 974447082, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -2067262787, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -970556703, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1630176680, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: -1507463620, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  - {fileID: 1126533762, guid: 3775166256f321d739b5dc12aa6582d3, type: 3}
+  Wall:
+  - {fileID: -328588578, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 369960768, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -1633389505, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 1979634942, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 1651034614, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  WallTop:
+  - {fileID: -466165176, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -534811479, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: 1606339275, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  - {fileID: -392148954, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowNorth: {fileID: 745759900, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowWest: {fileID: -1418319340, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  ShadowEast: {fileID: 1657203006, guid: 0ab929dacd83855b5f33228ffda49e87, type: 3}
+  Props:
+  - Symbol: m
+    Sprites:
+    - {fileID: 457799835, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -675190253, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 1424638113, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 42
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: c
+    Sprites:
+    - {fileID: 520401402, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1225572433, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 1986844461, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 875412927, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: s
+    Sprites:
+    - {fileID: -1512577986, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 969907977, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 506571629, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  - Symbol: a
+    Sprites:
+    - {fileID: 1269758363, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 0
+    Glow: {r: 0.5, g: 1, b: 0.3, a: 0.14}
+    GlowRadius: 4
+  - Symbol: t
+    Sprites:
+    - {fileID: -1464550016, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -395839820, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -964903499, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1500267310, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 8
+    Solid: 0
+    Scattered: 0
+    Glow: {r: 0.55, g: 0.9, b: 0.3, a: 0.16}
+    GlowRadius: 4
+  - Symbol: r
+    Sprites:
+    - {fileID: -1278641783, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: 727551463, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    - {fileID: -1009378078, guid: b69d4c6df9d7c4b69fdac40fc3eb918f, type: 3}
+    FramesPerSecond: 0
+    Solid: 1
+    Scattered: 8
+    Glow: {r: 0, g: 0, b: 0, a: 0}
+    GlowRadius: 0
+  SetPieces:
+  - Name: Start
+    AtStart: 1
+    Count: 0
+    Rows:
+    - '  ........  '
+    - ' .t......t. '
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - '............'
+    - ' .t......t. '
+    - '  ........  '
+  - Name: Grove
+    AtStart: 0
+    Count: 4
+    Rows:
+    - '  ..m..  '
+    - ' ....... '
+    - 'm.......m'
+    - ' ....... '
+    - '  .....  '
+    - 'm...s...m'
+    - '  .....  '
+  - Name: Sunken hall
+    AtStart: 0
+    Count: 1
+    Rows:
+    - 'c..c..c..c..c'
+    - '.............'
+    - '.............'
+    - 'at.......t..s'
+    - '.............'
+    - '.............'
+    - 'c..c..c..c..c'
+  - Name: Shrine
+    AtStart: 0
+    Count: 2
+    Rows:
+    - '  .....  '
+    - ' .t...t. '
+    - '.........'
+    - '.........'
+    - '....s....'
+    - '.........'
+    - '.........'
+    - ' .t...t. '
+    - '  .....  '
+  - Name: Ruin
+    AtStart: 0
+    Count: 4
+    Rows:
+    - 'c..c  '
+    - '......'
+    - '  ....'
+    - 'c..t..'
+    - '    ..'
+  GroundColor: {r: 0.62, g: 0.72, b: 0.6, a: 1}
+  WallColor: {r: 0.6, g: 0.7, b: 0.6, a: 1}
+  PropColor: {r: 0.85, g: 0.95, b: 0.85, a: 1}
+  Vignette: {r: 0, g: 0.04, b: 0.02, a: 0.75}

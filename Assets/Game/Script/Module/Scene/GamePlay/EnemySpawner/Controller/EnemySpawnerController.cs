@@ -5,6 +5,7 @@ using Agate.MVC.Base;
 using Roguelike.Module.MapProgress;
 using Roguelike.Module.Enemy;
 using Roguelike.Message;
+using Roguelike.Module.CharacterSprite;
 
 
 namespace Roguelike.Module.EnemySpawner {
@@ -120,6 +121,7 @@ namespace Roguelike.Module.EnemySpawner {
         public void OnEnemyDied(EnemyDefeatedMessage message) {
             GameObject enemy = message.Enemy;
             _model.RemoveEnemy(enemy);
+            if (enemy.TryGetComponent(out DeathEffect death)) death.Play();
             enemy.SetActive(false);
             if (enemy == _finalBoss) Publish<GameWonMessage>(new GameWonMessage());
         }

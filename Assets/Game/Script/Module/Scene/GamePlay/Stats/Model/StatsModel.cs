@@ -14,14 +14,17 @@ namespace Roguelike.Module.Stats
             SetDataAsDirty();
         }
 
-        public float Get(StatType stat, float baseValue)
+        // extra: bonuses that count for this one question only, such as a weapon's own gems.
+        public float Get(StatType stat, float baseValue, IReadOnlyList<StatModifier> extra = null)
         {
             float flat = 0f;
             float increased = 0f;
             float more = 1f;
 
-            foreach (var modifier in _modifiers)
+            int extraCount = extra != null ? extra.Count : 0;
+            for (int i = 0; i < _modifiers.Count + extraCount; i++)
             {
+                StatModifier modifier = i < _modifiers.Count ? _modifiers[i] : extra[i - _modifiers.Count];
                 if (modifier.Stat != stat) continue;
 
                 switch (modifier.Type)

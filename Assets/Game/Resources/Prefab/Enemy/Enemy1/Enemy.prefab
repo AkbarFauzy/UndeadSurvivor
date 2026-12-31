@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 2656165566876636545}
   - component: {fileID: 3450888918381147249}
   - component: {fileID: 12623197964001914}
+  - component: {fileID: 384062595821361140}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Enemy
@@ -294,3 +295,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _artFacesLeft: 1
   _hitMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+--- !u!114 &384062595821361140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6439689521671948213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: deb2929bdbae29bc09c6efbceb21dc42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _bodyFrames: []
+  _bodyFrameRate: 12
+  _holdTime: 0.1
+  _fadeTime: 0.2
+  _shake: 0
+  _burstFrames:
+  - {fileID: 903699659, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 1904877504, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: -41585993, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 486200243, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 4906627, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 665910898, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: -145639837, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  - {fileID: 792621569, guid: 6aa2b52bdc89c47f5701cefeaac93d93, type: 3}
+  _burstFrameRate: 18
+  _burstCount: 1
+  _burstInterval: 0.2
+  _burstArea: {x: 0, y: 0}
+  _flashMaterial: {fileID: 2100000, guid: f0766a36f5a265e39921664078778a3d, type: 2}
+  _playsWhileTimeIsStopped: 0

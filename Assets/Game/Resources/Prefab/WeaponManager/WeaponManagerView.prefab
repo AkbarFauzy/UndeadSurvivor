@@ -51,3 +51,4 @@ MonoBehaviour:
   - {fileID: 836276790975210680, guid: 8275ccce60a1236419fe3ddc98cb3fd9, type: 3}
   - {fileID: 836276790975210680, guid: 8694e3f0577476a4e8ee571f37afe1c9, type: 3}
   - {fileID: 1680507495599275026, guid: 8fea44f4e52ae574b9a0fb402b25bf62, type: 3}
+  SupportGems: {fileID: 11400000, guid: 1fd312f4fdfcde8377776b1f88f9c2c1, type: 2}

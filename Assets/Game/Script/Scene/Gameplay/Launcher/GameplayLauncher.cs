@@ -8,7 +8,7 @@ using Roguelike.Module.Player;
 using Roguelike.Module.Exp;
 using Roguelike.Module.HUD;
 using Roguelike.Module.ObstacleSpawner;
-using Roguelike.Module.Map;
+using Roguelike.Module.Arena;
 using Roguelike.Module.PassiveTree;
 using Roguelike.Module.Run;
 using Roguelike.Module.Stats;
@@ -33,7 +33,7 @@ namespace Roguelike.Scene.Gameplay
         private WeaponManagerController _weaponManager;
         private ObstacleSpawnerController _obstacleSpawner;
         private PassiveTreeController _passiveTree;
-        private MapController _map;
+        private ArenaController _arena;
         private RunController _run;
 
         public override string SceneName { get { return GameScene.GamePlay; } }
@@ -68,13 +68,14 @@ namespace Roguelike.Scene.Gameplay
                new GameplayAudioController(),
                new WeaponManagerController(),
                new PassiveTreeController(),
-               new MapController(),
+               new ArenaController(),
                new RunController(),
             };
         }
 
         protected override IEnumerator InitSceneObject()
         {
+            _arena.SetView(_view.ArenaView);
             _player.SetView(_view.PlayerView);
             _obstacleSpawner.SetView(_view.ObstacleSpawnerView);
             _enemySpawner.SetView(_view.EnemySpawnerView);
@@ -85,7 +86,6 @@ namespace Roguelike.Scene.Gameplay
             _camera.SetView(_view.CameraView);
             _weaponManager.SetView(_view.WeaponManagerView);
             _passiveTree.SetView(_view.PassiveTreeView);
-            _map.SetView(_view.MapView);
             _run.SetView(_view.RunView);
             yield return null;
         }

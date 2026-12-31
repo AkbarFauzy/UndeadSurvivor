@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Agate.MVC.Base;
 using UnityEngine.UI;
+using Roguelike.Module.CharacterSprite;
 
 namespace Roguelike.Module.Player {
     public class PlayerView : ObjectView<IPlayerModel>
@@ -26,6 +27,15 @@ namespace Roguelike.Module.Player {
         public void Flash(float duration, float interval)
         {
             StartCoroutine(FlashRoutine(duration, interval));
+        }
+
+        public void ShowDeath()
+        {
+            StopAllCoroutines();
+            GetComponent<SpriteRenderer>().color = Color.white;
+            if (TryGetComponent(out DeathEffect death)) death.Play();
+            // The death picture replaces the knight, its shadow and its weapons.
+            foreach (SpriteRenderer sprite in GetComponentsInChildren<SpriteRenderer>()) sprite.enabled = false;
         }
 
         private IEnumerator FlashRoutine(float duration, float interval)

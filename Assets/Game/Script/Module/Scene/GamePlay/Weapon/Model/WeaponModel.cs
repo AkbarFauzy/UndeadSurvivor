@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Stats;
+using Roguelike.Module.SupportGem;
 using Roguelike.Utility;
 
 namespace Roguelike.Module.Weapon 
@@ -20,6 +22,26 @@ namespace Roguelike.Module.Weapon
         public string NextLevelDescription { get => _stats[WeaponLevel].WeaponDescription; }
         public WeaponScriptableObject CurrentStat => (WeaponLevel >= 1 && WeaponLevel <= _stats.Count) ? _stats[WeaponLevel-1] : _stats[WeaponLevel];
         public bool IsMaxLevel => WeaponLevel >= _stats.Count;
+        private readonly List<SupportGemScriptableObject> _gems = new List<SupportGemScriptableObject>();
+        private readonly List<StatModifier> _gemModifiers = new List<StatModifier>();
+        public IReadOnlyList<SupportGemScriptableObject> Gems => _gems;
+        public IReadOnlyList<StatModifier> GemModifiers => _gemModifiers;
+        public int GemSlots => WeaponLevel;
+
+        public bool CanTakeGem(SupportGemScriptableObject gem)
+        {
+            return _gems.Count < GemSlots && gem.Weapons.Contains(WeaponName) && !_gems.Contains(gem);
+        }
+
+        public bool AddGem(SupportGemScriptableObject gem)
+        {
+            if (!CanTakeGem(gem)) return false;
+
+            _gems.Add(gem);
+            _gemModifiers.AddRange(gem.Modifiers);
+            SetDataAsDirty();
+            return true;
+        }
 
         public void SetIcon(Sprite icon)
         {

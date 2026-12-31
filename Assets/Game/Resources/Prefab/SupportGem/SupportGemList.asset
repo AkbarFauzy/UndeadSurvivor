@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e933ea072dbdcccd33e1f76c124bb22a, type: 3}
+  m_Name: SupportGemList
+  m_EditorClassIdentifier: 
+  Gems:
+  - {fileID: 11400000, guid: 0aa68d86544c2a194fc20f3cd0fa9dfa, type: 2}
+  - {fileID: 11400000, guid: e4399f6a42b76e9998cead888a52088f, type: 2}
+  - {fileID: 11400000, guid: d076e03ea37560cb55f16cd129baec24, type: 2}
+  - {fileID: 11400000, guid: 7e2738190515d3e50699ebfae7043305, type: 2}
+  - {fileID: 11400000, guid: d6ac3e425e978df8fedbf1acb15984e7, type: 2}
+  - {fileID: 11400000, guid: 545d89d3a754dd8c351236c72afb0097, type: 2}
+  - {fileID: 11400000, guid: 01dde2738c0d509395891b759a56b41d, type: 2}
+  - {fileID: 11400000, guid: 2e1c6d9597186db9b15c5bf8a39fac93, type: 2}
+  - {fileID: 11400000, guid: b6c2a4e6a2b54460ba1d9ee521872eae, type: 2}
+  GemCardChance: 40
+  HitEffects:
+    BurnDuration: 3
+    ChillDuration: 2
+    SplashRadius: 1.5

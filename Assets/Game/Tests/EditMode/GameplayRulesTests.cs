@@ -51,11 +51,11 @@ namespace Roguelike.Tests
                 manager.Model.AvailableWeapon.Add(new WeaponController());
             }
 
-            var selection = manager.GenerateRandomWeaponSelection();
+            var selection = manager.GeneratePowerUpSelection();
 
             Assert.AreEqual(expectedCards, selection.Length);
             CollectionAssert.AllItemsAreNotNull(selection);
-            Assert.AreEqual(expectedCards, selection.Distinct().Count());
+            Assert.AreEqual(expectedCards, selection.Select(option => option.Weapon).Distinct().Count());
         }
 
         [Test]

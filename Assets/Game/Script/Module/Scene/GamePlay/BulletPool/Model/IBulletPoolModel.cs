@@ -11,6 +11,7 @@ namespace Roguelike.Module.Bullet
         public float BulletDamage { get;}
         public float FireInterval { get; }
         public int PoolSize { get; }
+        public int Pierce { get; }
         public Transform SpawnPoint { get;}
         public Vector3 DespawnPosition { get; }
     }

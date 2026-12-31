@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Agate.MVC.Base;
+using Roguelike.Module.Enemy;
 using Roguelike.Module.Stats;
 using Roguelike.Module.Weapon;
 
@@ -10,7 +11,6 @@ namespace Roguelike.Module.Bullet
     public class BulletPoolController : ObjectController<BulletPoolController, BulletPoolModel, IBulletPoolModel, BulletPoolView>
     {
         private WeaponController _weaponController;
-        private StatsController _stats;
 
         public void Init(BulletPoolModel model, BulletPoolView view, WeaponController weaponController)
         {
@@ -34,8 +34,14 @@ namespace Roguelike.Module.Bullet
 
         public void ApplyStats()
         {
-            _model.SetFireInterval(1f / _stats.Get(StatType.AttackSpeed, 1f));
-            _model.SetExtraBullets(Mathf.RoundToInt(_stats.Get(StatType.Projectiles, 0f)));
+            _model.SetFireInterval(1f / _weaponController.GetStat(StatType.AttackSpeed, 1f));
+            _model.SetExtraBullets(Mathf.RoundToInt(_weaponController.GetStat(StatType.Projectiles, 0f)));
+            _model.SetPierce(Mathf.RoundToInt(_weaponController.GetStat(StatType.Pierce, 0f)));
+        }
+
+        public void Hit(EnemyView enemy)
+        {
+            _weaponController.Hit(enemy, _model.BulletDamage);
         }
 
         public void InitPoolBullet()

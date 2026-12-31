@@ -22,12 +22,12 @@ namespace Roguelike.Module.Bullet
             _onEnemyHit = onEnemyHit;
         }
 
-        private void OnCollisionEnter2D(Collision2D collisionInfo)
+        private void OnTriggerEnter2D(Collider2D collision)
         {
-            bool isCollideWithEnemy = collisionInfo.gameObject.CompareTag("Enemy");
+            bool isCollideWithEnemy = collision.CompareTag("Enemy");
             if (isCollideWithEnemy)
             {
-                _onEnemyHit?.Invoke(collisionInfo.gameObject.GetComponent<EnemyView>());
+                _onEnemyHit?.Invoke(collision.GetComponent<EnemyView>());
             }
         }
 
