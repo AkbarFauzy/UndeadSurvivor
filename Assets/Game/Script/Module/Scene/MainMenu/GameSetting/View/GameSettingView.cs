@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using TMPro;
 using Agate.MVC.Base;
 
 
@@ -17,6 +18,10 @@ namespace Roguelike.Module.GameSetting
         private Toggle _bgmToggle;
         [SerializeField]
         private Toggle _sfxToggle;
+        [SerializeField]
+        private TextMeshProUGUI _bgmText;
+        [SerializeField]
+        private TextMeshProUGUI _sfxText;
 
 
         public void SetCallbacks(UnityAction<bool> onBgmToggle, UnityAction<bool> onSfxToggle)
@@ -36,14 +41,15 @@ namespace Roguelike.Module.GameSetting
 
         protected override void InitRenderModel(IGameSettingModel model)
         {
-            _bgmToggle.isOn = model.IsBgmOn;
-            _sfxToggle.isOn = model.IsSfxOn;
+            UpdateRenderModel(model);
         }
 
         protected override void UpdateRenderModel(IGameSettingModel model)
         {
             _bgmToggle.isOn = model.IsBgmOn;
             _sfxToggle.isOn = model.IsSfxOn;
+            _bgmText.text = model.IsBgmOn ? "On" : "Off";
+            _sfxText.text = model.IsSfxOn ? "On" : "Off";
         }
 
         private void OnBack()

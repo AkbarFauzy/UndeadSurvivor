@@ -12,14 +12,11 @@ namespace Roguelike.Module.PassiveTree
     public class PassiveTreeView : ObjectView<IPassiveTreeModel>
     {
         private static readonly Color TakenColor = new Color(0.95f, 0.75f, 0.3f);
-        private static readonly Color ReachableColor = new Color(0.45f, 0.75f, 0.95f);
-        private static readonly Color LockedColor = new Color(0.3f, 0.32f, 0.4f);
-        private static readonly Color EmptyColor = new Color(0.1f, 0.11f, 0.16f);
+        private static readonly Color LockedColor = new Color(0.3f, 0.27f, 0.51f);
 
         public PassiveTreeScriptableObject Tree;
 
         [SerializeField] private Button _openButton;
-        [SerializeField] private Image _openButtonImage;
         [SerializeField] private TextMeshProUGUI _openText;
         [SerializeField] private GameObject _panel;
         [SerializeField] private RectTransform _linkParent;
@@ -67,7 +64,7 @@ namespace Roguelike.Module.PassiveTree
         protected override void UpdateRenderModel(IPassiveTreeModel model)
         {
             _openText.text = model.Points > 0 ? $"Passives: {model.Points} [T]" : "Passives [T]";
-            _openButtonImage.color = model.Points > 0 ? TakenColor : LockedColor;
+            _openText.color = model.Points > 0 ? TakenColor : Color.white;
             _panel.SetActive(model.IsOpen);
             if (!model.IsOpen) return;
 
@@ -75,9 +72,7 @@ namespace Roguelike.Module.PassiveTree
 
             foreach (var pair in _nodes)
             {
-                Color color = GetColor(model, pair.Key);
-                bool isSelected = pair.Key == model.Selected;
-                pair.Value.SetColors(isSelected ? Color.white : color, model.IsTaken(pair.Key) ? color : EmptyColor);
+                pair.Value.SetState(GetState(model, pair.Key), pair.Key == model.Selected);
             }
             foreach (var link in _links)
             {
@@ -109,20 +104,20 @@ namespace Roguelike.Module.PassiveTree
             else _takeText.text = "Take";
         }
 
-        private static Color GetColor(IPassiveTreeModel model, PassiveNode node)
+        private static PassiveNodeState GetState(IPassiveTreeModel model, PassiveNode node)
         {
-            if (model.IsTaken(node)) return TakenColor;
-            return model.IsReachable(node) ? ReachableColor : LockedColor;
+            if (model.IsTaken(node)) return PassiveNodeState.Taken;
+            return model.IsReachable(node) ? PassiveNodeState.Reachable : PassiveNodeState.Locked;
         }
 
         private static float GetSize(PassiveNodeType type)
         {
             switch (type)
             {
-                case PassiveNodeType.Start: return 80f;
-                case PassiveNodeType.Notable: return 72f;
-                case PassiveNodeType.Keystone: return 74f;
-                default: return 52f;
+                case PassiveNodeType.Start: return 96f;
+                case PassiveNodeType.Notable: return 96f;
+                case PassiveNodeType.Keystone: return 128f;
+                default: return 64f;
             }
         }
 

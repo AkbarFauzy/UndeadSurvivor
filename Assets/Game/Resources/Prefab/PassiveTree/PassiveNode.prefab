@@ -61,14 +61,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3, g: 0.32, b: 0.4, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 1199362202, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -97,7 +97,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -157,7 +157,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -14, y: -14}
+  m_SizeDelta: {x: 64, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &923302007342155385
 CanvasRenderer:
@@ -180,14 +180,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1, g: 0.11, b: 0.16, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1993599413, guid: 37fbdc90f13c115b50bb37657e92f71d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -212,3 +212,19 @@ MonoBehaviour:
   _button: {fileID: 805618571609556638}
   _frame: {fileID: 712179171446690946}
   _fill: {fileID: 976875816850017893}
+  _smallSprites:
+  - {fileID: -975913520, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
+  - {fileID: 1199362202, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
+  - {fileID: -522626384, guid: b75f3263b2d1f20b9ca79db01d5b55e2, type: 3}
+  _notableSprites:
+  - {fileID: 1018754757, guid: 05a2d6d65b873ad4a12681a8a16ea7a2, type: 3}
+  - {fileID: 55475975, guid: 05a2d6d65b873ad4a12681a8a16ea7a2, type: 3}
+  - {fileID: -1862686139, guid: 05a2d6d65b873ad4a12681a8a16ea7a2, type: 3}
+  _keystoneSprites:
+  - {fileID: -670044335, guid: 1ec67bf73efd4856c9c8bf8a17904928, type: 3}
+  - {fileID: 978564629, guid: 1ec67bf73efd4856c9c8bf8a17904928, type: 3}
+  - {fileID: 1918745578, guid: 1ec67bf73efd4856c9c8bf8a17904928, type: 3}
+  _startSprites:
+  - {fileID: -783628756, guid: ab2dcce9bfe0871cf81a74ea7da6f5f4, type: 3}
+  - {fileID: 1892628097, guid: ab2dcce9bfe0871cf81a74ea7da6f5f4, type: 3}
+  - {fileID: 2037558197, guid: ab2dcce9bfe0871cf81a74ea7da6f5f4, type: 3}

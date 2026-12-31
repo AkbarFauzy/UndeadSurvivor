@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3228d9f901449e489d08d16f4ee5292, type: 3}
   m_Name: Bullet_Lvl3
   m_EditorClassIdentifier: 
-  Icon: {fileID: -762074860, guid: d71a3dc7aa20fad4f9a99fc76a9254ba, type: 3}
-  WeaponDescription: Increase fire rate and damage for the main weapon.
+  Icon: {fileID: 1626491918, guid: 8c0d75fbc4ed5778f62272b3f2e8e463, type: 3}
+  WeaponDescription: Fires faster and hits harder.
   NumberOfInstance: 12
   Damage: 5
   Multiplier: 1
