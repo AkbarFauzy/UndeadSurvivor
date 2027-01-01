@@ -34,12 +34,16 @@ namespace Roguelike.Module.Player
 
         private void Move()
         {
+            // A key can be pressed while the scene is still loading.
+            if (rbody == null) return;
+
             rbody.linearVelocity = _direction * _stats.Get(StatType.MoveSpeed, _model.Speed);
         }
 
         public void OnStatsChanged(StatsChangedMessage message)
         {
-            _model.ChangeMaxHealth(_stats.Get(StatType.MaxHealth, _model.BaseMaxHealth));
+            // Whole numbers, so that the health bar shows what the player has.
+            _model.ChangeMaxHealth(Mathf.Max(1f, Mathf.Round(_stats.Get(StatType.MaxHealth, _model.BaseMaxHealth))));
             _magnet.radius = _stats.Get(StatType.PickupRange, _model.MagnetRange);
             Move();
         }

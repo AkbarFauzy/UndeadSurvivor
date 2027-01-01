@@ -17,6 +17,7 @@ MonoBehaviour:
   RareChance: 8
   BossRareChance: 40
   BonusPercentPerMap: 15
+  MapBonusForRarity: 50
   StashSize: 35
   Bases:
   - {fileID: 11400000, guid: 4f2307445983e38677be446d2f0a0674, type: 2}

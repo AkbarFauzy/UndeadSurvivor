@@ -141,11 +141,11 @@ namespace Roguelike.Tests
         {
             var list = Resources.Load<ItemListScriptableObject>("Prefab/Items/ItemList");
             // High enough that every boss item is rare.
-            float multiplier = 101f / list.BossRareChance;
+            float mapBonus = (101f / list.BossRareChance - 1f) * 100f / list.MapBonusForRarity * 100f;
 
             for (int i = 0; i < 200; i++)
             {
-                Assert.AreEqual(ItemRarity.Rare, ItemGenerator.RollRarity(list, true, multiplier));
+                Assert.AreEqual(ItemRarity.Rare, ItemGenerator.RollRarity(list, true, mapBonus));
             }
         }
     }

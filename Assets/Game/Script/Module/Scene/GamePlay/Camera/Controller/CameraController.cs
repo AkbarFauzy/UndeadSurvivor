@@ -7,34 +7,31 @@ namespace Roguelike.Module.GameplayCamera
 {
     public class CameraController : ObjectController<CameraController, CameraModel, ICameraModel, CameraView>
     {
+        private float _aspect;
+
         public override void SetView(CameraView view)
         {
             base.SetView(view);
             _model.SetWorldBounds(_view.Bounds.bounds);
             _model.SetTargetPosition(_view.Target.position);
-            
-            var height = _model.Camera.orthographicSize;
-            var width = height * _model.Camera.aspect;
-
-            var minX = _model.WorldBounds.min.x + width;
-            var minY = _model.WorldBounds.min.y + height;
-
-            var maxX = _model.WorldBounds.max.x - width;
-            var maxY = _model.WorldBounds.max.y - height;
-
-            Bounds _cameraBounds = new Bounds();
-            _cameraBounds.SetMinMax(
-                    new Vector3(minX, minY, 0f),
-                    new Vector3(maxX, maxY, 0f)
-                );
-
-            _model.SetCameraBounds(_cameraBounds);
-
+            UpdateCameraBounds();
             _view.SetCallbacks(OnCameraMove);
 
         }
 
+        // How far the camera's middle may go without showing what is outside the arena.
+        private void UpdateCameraBounds()
+        {
+            _aspect = _model.Camera.aspect;
+            float height = _model.Camera.orthographicSize;
+            Vector3 size = _model.WorldBounds.size - 2f * new Vector3(height * _aspect, height);
+            // A window wider than the arena keeps the camera in the middle.
+            _model.SetCameraBounds(new Bounds(_model.WorldBounds.center, new Vector3(Mathf.Max(0f, size.x), Mathf.Max(0f, size.y))));
+        }
+
         private void OnCameraMove() {
+            // The window was resized or the phone was turned.
+            if (_model.Camera.aspect != _aspect) UpdateCameraBounds();
             _model.UpdateTargetPosition(_view.Target.position);
         }
 

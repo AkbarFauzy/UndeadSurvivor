@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: The Frozen Waste
   Description: 'Enemies move faster. A tougher boss comes after 3:30.'
-  GroundColor: {r: 0.65, g: 0.85, b: 1, a: 1}
+  Preview: {fileID: 140108157, guid: 859dd95d962e96e44505898f0057a812, type: 3}
   Arena: {fileID: 11400000, guid: e3df415b8e845e796efbcc070051a9a1, type: 2}
   EnemyHealth: 1.15
   EnemyDamage: 1

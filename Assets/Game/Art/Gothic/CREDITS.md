@@ -13,4 +13,4 @@ The packs below are CC0 (public domain dedication): free to use, edit and redist
 | Tiny RPG - Mana Soul GUI | Gabriel "tiopalada" Lima | https://opengameart.org/content/tiny-rpg-mana-soul-gui | UI |
 | Jacquard 24, Jersey 10 | The Soft Type Project Authors | https://github.com/scfried | Fonts |
 
-Changes made: separate frames and tiles were joined into sheets and duplicate tiles dropped, files were renamed, and the fonts were converted from WOFF2 (Latin characters only) to TTF. No artwork was redrawn. `Fonts/* SDF.asset` are TextMeshPro versions of the two fonts, traced from the same outlines. The music in the Church and Swamp packs has other terms and is not included.
+Changes made: separate frames and tiles were joined into sheets and duplicate tiles dropped, files were renamed, and the fonts were converted from WOFF2 (Latin characters only) to TTF. No artwork was redrawn. `MapPreviews/` are pictures of the levels, made from the Dungeon Crawl tiles. `Fonts/* SDF.asset` are TextMeshPro versions of the two fonts, traced from the same outlines. The music in the Church and Swamp packs has other terms and is not included.

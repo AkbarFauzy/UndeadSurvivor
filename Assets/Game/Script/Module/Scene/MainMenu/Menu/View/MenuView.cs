@@ -15,6 +15,8 @@ namespace Roguelike.Module.Menu
         private Button _settingButton;
         [SerializeField]
         private Button _exitGameButton;
+        [SerializeField]
+        private GameObject _equipmentMark;
 
         public void SetCallbacks(UnityAction onPlay, UnityAction onEquipment, UnityAction onSetting, UnityAction onExit)
         {
@@ -30,6 +32,12 @@ namespace Roguelike.Module.Menu
             // A browser tab cannot be closed from inside the game.
             _exitGameButton.gameObject.SetActive(false);
 #endif
+        }
+
+        // Points at Equipment while there is something to wear for an empty slot.
+        public void SetEquipmentMark(bool isShown)
+        {
+            _equipmentMark.SetActive(isShown);
         }
 
     }

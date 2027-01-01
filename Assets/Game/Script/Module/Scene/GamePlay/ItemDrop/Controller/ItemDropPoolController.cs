@@ -29,10 +29,10 @@ namespace Roguelike.Module.ItemDrop
         {
             bool isBoss = !message.IsRespawn;
             ItemListScriptableObject list = _stash.Model.List;
-            float multiplier = _mapProgress.Model.Effects.ItemMultiplier;
-            if (!isBoss && Random.value * 100f >= list.DropChance * multiplier) return;
+            MapEffects effects = _mapProgress.Model.Effects;
+            if (!isBoss && Random.value * 100f >= list.DropChance * effects.ItemMultiplier) return;
 
-            Item item = ItemGenerator.Create(list, ItemGenerator.RollRarity(list, isBoss, multiplier), _mapProgress.Model.SelectedIndex);
+            Item item = ItemGenerator.Create(list, ItemGenerator.RollRarity(list, isBoss, effects.ItemBonus), _mapProgress.Model.SelectedIndex);
             // The last boss ends the run, so there is no time to walk to its item.
             // With a full stash it falls to the ground, so an earlier boss's item can still be picked up.
             if (!isBoss || !Collect(item)) GetDrop().Drop(item, message.LastPosition);

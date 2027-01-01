@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: The Rotting Mire
   Description: 'More kinds of enemies and the first traps. The boss comes after 3:00.'
-  GroundColor: {r: 0.65, g: 0.85, b: 0.55, a: 1}
+  Preview: {fileID: 33930004, guid: 205b72c8ec50d71291c02af53a80368e, type: 3}
   Arena: {fileID: 11400000, guid: fc0182e34a28c882e38cea65dc1008fc, type: 2}
   EnemyHealth: 1.1
   EnemyDamage: 1

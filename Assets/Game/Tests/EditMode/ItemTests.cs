@@ -87,8 +87,12 @@ namespace Roguelike.Tests
             Item boots = NewItem("WornBoots");
             foreach (var item in new[] { first, second, boots }) stash.Add(item);
 
+            Assert.IsTrue(stash.CanFillEmptySlot);
             stash.Equip(boots);
+            Assert.IsTrue(stash.CanFillEmptySlot);
             stash.Equip(first);
+            // The second ring has no empty slot to go to.
+            Assert.IsFalse(stash.CanFillEmptySlot);
             stash.Equip(second);
 
             Assert.IsFalse(first.IsEquipped);
